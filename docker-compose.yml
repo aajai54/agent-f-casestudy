@@ -1,0 +1,87 @@
+x-postgres-credentials: &postgres-credentials
+  POSTGRES_USER: ${POSTGRES_USER:?copy .env.example to .env}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+  POSTGRES_DB: ${POSTGRES_DB:?copy .env.example to .env}
+  POSTGRES_SCHEMA: ${POSTGRES_SCHEMA:?set POSTGRES_SCHEMA in .env}
+
+x-backend-environment: &backend-environment
+  <<: *postgres-credentials
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  EXPORT_DIR: /export
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: *postgres-credentials
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Runs only when the pgdata volume is empty.
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build: ./backend
+    container_name: app_backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment: *backend-environment
+    volumes:
+      - ./export:/export:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/readyz')"]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+    # Active with: docker compose up --watch
+    develop:
+      watch:
+        - action: rebuild
+          path: ./backend/uv.lock
+        - action: sync
+          path: ./backend
+          target: /app
+          ignore:
+            - .venv/
+            - .env
+
+  frontend:
+    build: ./frontend
+    container_name: app_frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      VITE_API_BASE_URL: http://backend:8000
+      CHOKIDAR_USEPOLLING: true
+      WATCHPACK_POLLING: true
+    depends_on:
+      backend:
+        condition: service_healthy
+
+# One-off utility service
+  data-exporter:
+    build:
+      context: ./backend
+    profiles: ["tools"]
+    environment: *backend-environment
+    volumes:
+      - ./export:/export:ro
+    command: python cli.py export
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

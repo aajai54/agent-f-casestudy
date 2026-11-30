@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Frontend
+node_modules/
+*.tsbuildinfo
+*.local
+
+# Customer source exports (confidential)
+/export/*
+!/export/.gitkeep

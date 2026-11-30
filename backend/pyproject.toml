@@ -1,0 +1,28 @@
+[project]
+name = "accounting-migration-backend"
+version = "0.1.0"
+description = "FastAPI backend for the Nordlicht Werkzeuge GmbH accounting migration engine"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.165.0",
+    "psycopg[binary]>=3,<4",
+    "pydantic>=2,<3",
+    "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2,<3",
+    "uvicorn[standard]>=0.55.0",
+]
+
+# Application run from this directory, not a distributable library.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.16.2,<3",
+    "pytest>=9.2.0",
+]

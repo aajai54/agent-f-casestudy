@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* Theme: Modern Minimalist. See docs/design/frontend-ux-design.md. */
+@theme {
+  --font-sans: 'DejaVu Sans', Verdana, system-ui, sans-serif;
+  --color-charcoal: #36454f;
+  --color-slate: #708090;
+  --color-muted: #566472;
+  --color-line: #d3d3d3;
+  --color-page: #f5f6f7;
+  --color-active: #e6e9ec;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdeceb;
+  --color-success: #1a6b3c;
+  --color-success-bg: #e3f4ea;
+  --color-warning: #8a5300;
+  --color-warning-bg: #fff4de;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-charcoal);
+    font-size: 14px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-charcoal);
+    outline-offset: 2px;
+  }
+
+  header :focus-visible {
+    outline-color: white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
