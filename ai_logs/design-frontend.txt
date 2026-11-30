@@ -1,0 +1,2557 @@
+
+> Follow instruction in @prompts/7-design-frontend.md  to generate a frontend
+  application. Refer sample api response from @prompts/generate-api4kpi.md
+  @prompts/generate-mockapi.md  for dashboard page.
+
+  Add remaining 2 page components as empty and will be implemented in next
+  step. Use relevant claude skills on each step
+  ⎿  Read prompts\7-design-frontend.md (68 lines)
+  ⎿  Read prompts\generate-api4kpi.md (491 lines)
+  ⎿  Read prompts\generate-mockapi.md (694 lines)
+
+● I'll follow the prompt's four steps, starting with the repo and the skills for
+  steps 1 and 2 (theme, then UX design for your confirmation).
+
+● Skill(theme-factory)
+  ⎿  Loaded skill
+
+● Skill(ux-designer)
+  ⎿  Loaded skill
+
+● Skill(dataviz)
+  ⎿  Loaded skill
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● The backend already serves the /api/v1/dashboard/* endpoints, but
+  /api/v1/charts/* and /api/user/me are missing. I'm reading the theme specs and
+  chart rules before I design anything. · summary
+
+  Read 1 file, ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● The backend and Docker are down, so I'm building the design from the backend
+  schemas I just read, with the Ocean Depths theme. Its chart colours fail the
+  dataviz validator, so I'm deriving passing steps before drawing anything.
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The 4-colour set passes every check. Next is a static mockup, outside the app
+  and using obviously illustrative numbers, plus a UX spec for you to confirm
+  against.
+
+  Listed 1 directory, ran 1 shell command · 2 failed (ctrl+o to expand)
+
+● Shell quoting rejected that batch before anything ran, so I'll write the files
+  with the Write tool.
+
+  Made 1 scratchpad edit +44 (ctrl+o to expand)
+
+● Write(docs\design\frontend-ux-design.md)
+  ⎿  Wrote 78 lines to docs\design\frontend-ux-design.md
+       1 # Frontend UX design
+       2
+       3 Status: **proposed, waiting for confirmation**. Mockup: `dashboa
+         rd-mockup.html`
+       4 (open it in a browser; its numbers are made up).
+       5
+       6 ## Theme: Ocean Depths
+       7
+       8 | Token | Value | Use |
+       9 | --- | --- | --- |
+     … +69 lines (ctrl+o to expand)
+
+  Made 1 scratchpad edit +10 (ctrl+o to expand)
+
+● Bash(bash C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57
+      -4555-8ccd-ffcdcd16c165/scratchpad/shot.sh)
+  ⎿  cp
+     desk.png
+     gen.mjs
+     … +3 lines (ctrl+o to expand)
+  ⎿  Created docs\design\dashboard-mockup.html +30
+       1 +<!doctype html><html lang="en"><meta charset="utf-8"><meta name
+         +="viewport" content="width=device-width,initial-scale=1"><title
+         +>Dashboard mockup</title><style>                               
+       2 +*{box-sizing:border-box;margin:0}body{font:14px/1.45 "DejaVu Sa
+         +ns",Verdana,sans-serif;color:#1a2332;background:#f6faf5}h2,h3{f
+         +ont-size:14px;font-weight:700}                                 
+       3 +.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke
+         +-width:2;stroke-linecap:round;stroke-linejoin:round}           
+       4 +header{height:64px;background:#1a2332;color:#f1faee;display:fle
+         +x;align-items:center;justify-content:space-between;padding:0 24
+         +px;position:sticky;top:0;z-index:2}header b{font-size:17px}head
+         +er div{text-align:right;font-size:13px;line-height:1.3}header s
+         +mall{display:block;color:#a8dadc;font-size:12px}               
+       5 +nav{position:fixed;top:64px;bottom:0;left:0;width:80px;backgrou
+         +nd:#fff;border-right:1px solid #dde5e1;padding:16px 8px;display
+         +:flex;flex-direction:column;gap:8px}nav a{display:flex;flex-dir
+         +ection:column;align-items:center;gap:4px;padding:10px 0;border-
+         +radius:8px;color:#54616f;font-size:12px}nav a.on{background:#dc
+         +f0ee;color:#1f5f5f;font-weight:700}                            
+       6 +main{margin-left:80px;padding:24px;max-width:1400px}.note{backg
+         +round:#fff4de;color:#8a5300;padding:8px 24px;margin-left:80px;f
+         +ont-size:12px}                                                 
+       7 +.bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space
+         +-between;align-items:end;margin-bottom:24px}.f{display:flex;gap
+         +:8px;align-items:end;flex-wrap:wrap}label{font-size:12px;color:
+         +#54616f}label span{display:block;height:40px;border:1px solid #
+         +76848f;border-radius:8px;background:#fff;padding:9px 12px;color
+         +:#1a2332;font-size:14px;min-width:140px;margin-top:4px}button{f
+         +ont:inherit;height:40px;padding:0 14px;border-radius:8px;border
+         +:0;background:none;color:#1f7272;font-weight:700}.md{display:fl
+         +ex;gap:24px;font-size:12px;color:#54616f}.md b{display:block;co
+         +lor:#1a2332;font-size:14px}                                    
+       8 +.kg,.cg{display:grid;gap:16px}.kg{grid-template-columns:repeat(
+         +4,minmax(0,1fr));margin-bottom:24px}.card{background:#fff;borde
+         +r:1px solid #dde5e1;border-radius:12px;padding:20px;min-width:0
+         +}.k p{color:#54616f;font-size:13px}.k strong{display:block;font
+         +-size:22px;margin:6px 0 4px}.k small{color:#54616f;font-size:12
+         +px}.k .w{display:inline-block;background:#fff4de;color:#8a5300;
+         +padding:2px 8px;border-radius:99px}                            
+       9 +.cg{grid-template-columns:repeat(6,minmax(0,1fr))}.s2{grid-colu
+         +mn:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.ch{dis
+         +play:flex;justify-content:space-between}.ch p{font-size:12px;co
+         +lor:#54616f;margin-top:2px}.tv{font-size:12px;height:28px;paddi
+         +ng:0 6px}                                                      
+      10 +.lg{display:flex;gap:16px;font-size:12px;color:#54616f;margin-t
+         +op:8px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;hei
+         +ght:10px;border-radius:2px;margin-right:6px}                   
+      11 +.hb{display:grid;grid-template-columns:minmax(80px,auto) 1fr au
+         +to;gap:12px;align-items:center;margin-top:18px;font-size:12px}.
+         +hb i{display:block;height:18px;border-radius:0 4px 4px 0}.hb sm
+         +all{display:block;font-weight:400;color:#54616f}               
+      12 +.cols{display:flex;gap:8px;align-items:end;margin-top:16px}.cl{
+         +flex:1;min-width:0;text-align:center;font-size:11px;color:#5461
+         +6f;height:100%;display:flex;flex-direction:column;justify-conte
+         +nt:end}.cl em{font-style:normal;border-top:1px solid #c4cfca;pa
+         +dding-top:5px;height:26px;white-space:nowrap}.st{display:flex;f
+         +lex-direction:column;align-items:center}.st i{width:24px;margin
+         +-bottom:2px}.st i:first-child{border-radius:4px 4px 0 0}.st i:l
+         +ast-child{margin-bottom:0}                                     
+      13 +.d{margin-top:24px}.dg{display:grid;grid-template-columns:repea
+         +t(3,minmax(0,1fr));gap:16px;margin-top:16px}.dg div{border:1px 
+         +dashed #b9c6c0;border-radius:8px;padding:16px;min-height:88px;c
+         +olor:#54616f;font-size:12px}.dg b{display:block;color:#1a2332} 
+      14 +@media(max-width:1023px){.kg{grid-template-columns:1fr 1fr}.cg>
+         +*{grid-column:1/-1}.dg{grid-template-columns:1fr}}             
+      15 +@media(max-width:639px){header{padding:0 16px}header b{font-siz
+         +e:14px}header small{font-size:11px}nav{top:auto;right:0;width:a
+         +uto;flex-direction:row;border:0;border-top:1px solid #dde5e1;pa
+         +dding:4px;z-index:2}nav a{flex:1;padding:6px}main,.note{margin:
+         +0;padding:16px}main{padding-bottom:88px}.kg{grid-template-colum
+         +ns:1fr}label,label span{min-width:0;flex:1}.f{width:100%}.cl{fo
+         +nt-size:10px}.cols{gap:4px}}                                   
+      16 +</style><header><b>Financial Analytics Portal</b><div>Admin<sma
+         +ll>admin@example.com</small></div></header>                    
+      17 +<nav aria-label="Main"><a class="on" aria-current="page"><svg c
+         +lass="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10
+         + 12 3l9 7v11h-6v-7H9v7H3z"/></svg>Home</a><a><svg class="ic" vi
+         +ewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-4 16-4 16 
+         +0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/></sv
+         +g>Data</a><a><svg class="ic" viewBox="0 0 24 24" aria-hidden="t
+         +rue"><path d="M12 7v5l3 3M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5"/></sv
+         +g>History</a></nav>                                            
+      18 +<div class="note">Design mockup: every number below is made up 
+         +for layout purposes.</div>                                     
+      19 +<main><div class="bar"><div class="f"><label>From<span>30/05/20
+         +26</span></label><label>To<span>30/11/2026</span></label><butto
+         +n>Reset</button></div><div class="md"><div>Last imported<b>30 N
+         +ov 2026, 14:30</b></div><div>Last record<b>30 Nov 2026, 13:45</
+         +b></div></div></div>                                           
+      20 +<div class="kg"><div class="card k"><p>Total invoiced</p><stron
+         +g>€240,000.00</strong><small class="">120 invoices and credit n
+         +otes</small></div><div class="card k"><p>Outstanding receivable
+         +s</p><strong>€60,000.00</strong><small class="">As of 30 Nov 20
+         +26</small></div><div class="card k"><p>Outstanding payables</p>
+         +<strong>€40,000.00</strong><small class="">As of 30 Nov 2026</s
+         +mall></div><div class="card k"><p>Overdue receivables</p><stron
+         +g>€20,000.00</strong><small class="w">Past due at 30 Nov 2026</
+         +small></div><div class="card k"><p>Overdue payables</p><strong>
+         +€10,000.00</strong><small class="w">Past due at 30 Nov 2026</sm
+         +all></div><div class="card k"><p>Unmatched transactions</p><str
+         +ong>12</strong><small class="">Booked in the period</small></di
+         +v></div>                                                       
+      21 +<div class="cg">                                               
+      22 +<section class="card s4"><div class="ch"><div><h3>Monthly invoi
+         +ce trend</h3><p>Invoice value by invoice date, EUR</p></div><bu
+         +tton class="tv">Table</button></div><div class="lg"><span><i st
+         +yle="background:#009494"></i>Customer</span><span><i style="bac
+         +kground:#c2611f"></i>Supplier</span></div><div class="cols" sty
+         +le="height:210px"><div class="cl"><div class="st"><i style="hei
+         +ght:40.8px;background:#c2611f"></i><i style="height:68px;backgr
+         +ound:#009494"></i></div><em>Jun</em></div><div class="cl"><div 
+         +class="st"><i style="height:47.6px;background:#c2611f"></i><i s
+         +tyle="height:95.2px;background:#009494"></i></div><em>Jul</em><
+         +/div><div class="cl"><div class="st"><i style="height:37.4px;ba
+         +ckground:#c2611f"></i><i style="height:81.6px;background:#00949
+         +4"></i></div><em>Aug</em></div><div class="cl"><div class="st">
+         +<i style="height:54.4px;background:#c2611f"></i><i style="heigh
+         +t:108.8px;background:#009494"></i></div><em>Sep</em></div><div 
+         +class="cl"><div class="st"><i style="height:51px;background:#c2
+         +611f"></i><i style="height:102px;background:#009494"></i></div>
+         +<em>Oct</em></div><div class="cl"><div class="st"><i style="hei
+         +ght:40.8px;background:#c2611f"></i><i style="height:88.4px;back
+         +ground:#009494"></i></div><em>Nov</em></div></div></section>   
+      23 +<section class="card s2"><div class="ch"><div><h3>Outstanding b
+         +alances</h3><p>As of 30 Nov 2026</p></div><button class="tv">Ta
+         +ble</button></div><div class="hb"><span>Receivables</span><div>
+         +<i style="width:100%;background:#009494"></i></div><b>€60k</b><
+         +span>Payables</span><div><i style="width:66.66666666666666%;bac
+         +kground:#009494"></i></div><b>€40k</b></div></section>         
+      24 +<section class="card s3"><div class="ch"><div><h3>Overdue agein
+         +g</h3><p>Open balance by days past due</p></div><button class="
+         +tv">Table</button></div><div class="lg"><span><i style="backgro
+         +und:#009494"></i>Customer</span><span><i style="background:#c26
+         +11f"></i>Supplier</span></div><div class="cols" style="height:1
+         +90px"><div class="cl"><div class="st"><i style="height:62.5px;b
+         +ackground:#c2611f"></i><i style="height:83.33333333333334px;bac
+         +kground:#009494"></i></div><em>Not due</em></div><div class="cl
+         +"><div class="st"><i style="height:8.333333333333332px;backgrou
+         +nd:#c2611f"></i><i style="height:20.833333333333336px;backgroun
+         +d:#009494"></i></div><em>1–30</em></div><div class="cl"><div cl
+         +ass="st"><i style="height:6.25px;background:#c2611f"></i><i sty
+         +le="height:10.416666666666668px;background:#009494"></i></div><
+         +em>31–60</em></div><div class="cl"><div class="st"><i style="he
+         +ight:4.166666666666666px;background:#c2611f"></i><i style="heig
+         +ht:6.25px;background:#009494"></i></div><em>61–90</em></div><di
+         +v class="cl"><div class="st"><i style="height:2.083333333333333
+         +px;background:#c2611f"></i><i style="height:4.166666666666666px
+         +;background:#009494"></i></div><em>90+</em></div></div></sectio
+         +n>                                                             
+      25 +<section class="card s3"><div class="ch"><div><h3>Invoice payme
+         +nt status</h3><p>Invoices issued in the period</p></div><button
+         + class="tv">Table</button></div><div class="hb"><span>Completed
+         +</span><div><i style="width:100%;background:#009494"></i></div>
+         +<b>70<small>€140k</small></b><span>Partially completed</span><d
+         +iv><i style="width:21.428571428571427%;background:#009494"></i>
+         +</div><b>15<small>€30k</small></b><span>Pending</span><div><i s
+         +tyle="width:40%;background:#009494"></i></div><b>28<small>€56k<
+         +/small></b><span>Overpaid</span><div><i style="width:4.28571428
+         +5714286%;background:#009494"></i></div><b>3<small>€6k</small></
+         +b><span>Requires review</span><div><i style="width:5.7142857142
+         +85714%;background:#009494"></i></div><b>4<small>€8k</small></b>
+         +</div></section>                                               
+      26 +<section class="card s3"><div class="ch"><div><h3>Top customers
+         +</h3><p>Total invoiced, EUR</p></div><button class="tv">Table</
+         +button></div><div class="hb"><span>Customer A</span><div><i sty
+         +le="width:100%;background:#009494"></i></div><b>€42k</b><span>C
+         +ustomer B</span><div><i style="width:85.71428571428571%;backgro
+         +und:#009494"></i></div><b>€36k</b><span>Customer C</span><div><
+         +i style="width:71.42857142857143%;background:#009494"></i></div
+         +><b>€30k</b><span>Customer D</span><div><i style="width:57.1428
+         +5714285714%;background:#009494"></i></div><b>€24k</b><span>Cust
+         +omer E</span><div><i style="width:42.857142857142854%;backgroun
+         +d:#009494"></i></div><b>€18k</b></div></section>               
+      27 +<section class="card s3"><div class="ch"><div><h3>Top suppliers
+         +</h3><p>Total invoiced, EUR</p></div><button class="tv">Table</
+         +button></div><div class="hb"><span>Supplier A</span><div><i sty
+         +le="width:100%;background:#c2611f"></i></div><b>€24k</b><span>S
+         +upplier B</span><div><i style="width:87.5%;background:#c2611f">
+         +</i></div><b>€21k</b><span>Supplier C</span><div><i style="widt
+         +h:75%;background:#c2611f"></i></div><b>€18k</b><span>Supplier D
+         +</span><div><i style="width:62.5%;background:#c2611f"></i></div
+         +><b>€15k</b><span>Supplier E</span><div><i style="width:50%;bac
+         +kground:#c2611f"></i></div><b>€12k</b></div></section>         
+      28 +<section class="card s3"><div class="ch"><div><h3>Bank reconcil
+         +iation</h3><p>Transactions by matching status</p></div><button 
+         +class="tv">Table</button></div><div class="hb"><span>Matched</s
+         +pan><div><i style="width:100%;background:#009494"></i></div><b>
+         +80<small>€160k</small></b><span>Suggested</span><div><i style="
+         +width:7.5%;background:#009494"></i></div><b>6<small>€12k</small
+         +></b><span>Unmatched</span><div><i style="width:15%;background:
+         +#009494"></i></div><b>12<small>€24k</small></b><span>Manual rev
+         +iew</span><div><i style="width:2.5%;background:#009494"></i></d
+         +iv><b>2<small>€4k</small></b></div></section>                  
+      29 +<section class="card s3"><div class="ch"><div><h3>Import result
+         +s</h3><p>Latest run per source file, records</p></div><button c
+         +lass="tv">Table</button></div><div class="lg"><span><i style="b
+         +ackground:#009494"></i>Inserted</span><span><i style="backgroun
+         +d:#c2611f"></i>Updated</span><span><i style="background:#3b62b5
+         +"></i>Skipped</span><span><i style="background:#a8487a"></i>Rej
+         +ected</span></div><div class="cols" style="height:190px"><div c
+         +lass="cl"><div class="st"><i style="height:6.521739130434782px;
+         +background:#3b62b5"></i><i style="height:52.17391304347826px;ba
+         +ckground:#009494"></i></div><em>partners</em></div><div class="
+         +cl"><div class="st"><i style="height:117.3913043478261px;backgr
+         +ound:#009494"></i></div><em>fx_rates</em></div><div class="cl">
+         +<div class="st"><i style="height:26.08695652173913px;background
+         +:#009494"></i></div><em>accounts</em></div><div class="cl"><div
+         + class="st"><i style="height:6.521739130434782px;background:#a8
+         +487a"></i><i style="height:6.521739130434782px;background:#3b62
+         +b5"></i><i style="height:26.08695652173913px;background:#c2611f
+         +"></i><i style="height:104.34782608695652px;background:#009494"
+         +></i></div><em>invoices</em></div><div class="cl"><div class="s
+         +t"><i style="height:13.043478260869565px;background:#a8487a"></
+         +i><i style="height:13.043478260869565px;background:#3b62b5"></i
+         +><i style="height:91.30434782608697px;background:#009494"></i><
+         +/div><em>bank</em></div></div></section>                       
+      30 +</div><section class="card d"><h2>Dashboard Details</h2><div cl
+         +ass="dg"><div><b>Data quality</b>Import errors and records miss
+         +ing an FX rate</div><div><b>Latest records</b>Latest invoice, b
+         +ooking, FX and partner dates</div><div><b>Reserved</b>Space for
+         + a future widget</div></div></section></main></html>           
+
+  Read 2 files (ctrl+o to expand)
+
+● The layout holds at desktop and phone widths. One flaw: the Payables bar uses
+  the customer colour, so I'll fix that. Then I need your confirmation, as step
+  2 of your prompt requires.
+
+● Bash(sed -i 's|<div><i
+      style="width:66.66666666666666%;background:#009494">|<div><i
+      style="width:66.66666666666666%;background:#c2611f">|'
+      docs/design/dashboard-mock…)
+  ⎿  1
+     ?? docs/TODO.md
+     ?? docs/design/
+     … +2 lines (ctrl+o to expand)
+  ⎿  Updated docs\design\dashboard-mockup.html +1 -1
+      20  <div class="kg"><div class="card k"><p>Total invoiced</p><stron
+          g>€240,000.00</strong><small class="">120 invoices and credit n
+          otes</small></div><div class="card k"><p>Outstanding receivable
+          s</p><strong>€60,000.00</strong><small class="">As of 30 Nov 20
+          26</small></div><div class="card k"><p>Outstanding payables</p>
+          <strong>€40,000.00</strong><small class="">As of 30 Nov 2026</s
+          mall></div><div class="card k"><p>Overdue receivables</p><stron
+          g>€20,000.00</strong><small class="w">Past due at 30 Nov 2026</
+          small></div><div class="card k"><p>Overdue payables</p><strong>
+          €10,000.00</strong><small class="w">Past due at 30 Nov 2026</sm
+          all></div><div class="card k"><p>Unmatched transactions</p><str
+          ong>12</strong><small class="">Booked in the period</small></di
+          v></div>
+      21  <div class="cg">
+      22  <section class="card s4"><div class="ch"><div><h3>Monthly invoi
+          ce trend</h3><p>Invoice value by invoice date, EUR</p></div><bu
+          tton class="tv">Table</button></div><div class="lg"><span><i st
+          yle="background:#009494"></i>Customer</span><span><i style="bac
+          kground:#c2611f"></i>Supplier</span></div><div class="cols" sty
+          le="height:210px"><div class="cl"><div class="st"><i style="hei
+          ght:40.8px;background:#c2611f"></i><i style="height:68px;backgr
+          ound:#009494"></i></div><em>Jun</em></div><div class="cl"><div
+          class="st"><i style="height:47.6px;background:#c2611f"></i><i s
+          tyle="height:95.2px;background:#009494"></i></div><em>Jul</em><
+          /div><div class="cl"><div class="st"><i style="height:37.4px;ba
+          ckground:#c2611f"></i><i style="height:81.6px;background:#00949
+          4"></i></div><em>Aug</em></div><div class="cl"><div class="st">
+          <i style="height:54.4px;background:#c2611f"></i><i style="heigh
+          t:108.8px;background:#009494"></i></div><em>Sep</em></div><div
+          class="cl"><div class="st"><i style="height:51px;background:#c2
+          611f"></i><i style="height:102px;background:#009494"></i></div>
+          <em>Oct</em></div><div class="cl"><div class="st"><i style="hei
+          ght:40.8px;background:#c2611f"></i><i style="height:88.4px;back
+          ground:#009494"></i></div><em>Nov</em></div></div></section>
+      23 -<section class="card s2"><div class="ch"><div><h3>Outstanding b
+         -alances</h3><p>As of 30 Nov 2026</p></div><button class="tv">Ta
+         -ble</button></div><div class="hb"><span>Receivables</span><div>
+         -<i style="width:100%;background:#009494"></i></div><b>€60k</b><
+         -span>Payables</span><div><i style="width:66.66666666666666%;bac
+         -kground:#009494"></i></div><b>€40k</b></div></section>         
+      23 +<section class="card s2"><div class="ch"><div><h3>Outstanding b
+         +alances</h3><p>As of 30 Nov 2026</p></div><button class="tv">Ta
+         +ble</button></div><div class="hb"><span>Receivables</span><div>
+         +<i style="width:100%;background:#009494"></i></div><b>€60k</b><
+         +span>Payables</span><div><i style="width:66.66666666666666%;bac
+         +kground:#c2611f"></i></div><b>€40k</b></div></section>         
+      24  <section class="card s3"><div class="ch"><div><h3>Overdue agein
+          g</h3><p>Open balance by days past due</p></div><button class="
+          tv">Table</button></div><div class="lg"><span><i style="backgro
+          und:#009494"></i>Customer</span><span><i style="background:#c26
+          11f"></i>Supplier</span></div><div class="cols" style="height:1
+          90px"><div class="cl"><div class="st"><i style="height:62.5px;b
+          ackground:#c2611f"></i><i style="height:83.33333333333334px;bac
+          kground:#009494"></i></div><em>Not due</em></div><div class="cl
+          "><div class="st"><i style="height:8.333333333333332px;backgrou
+          nd:#c2611f"></i><i style="height:20.833333333333336px;backgroun
+          d:#009494"></i></div><em>1–30</em></div><div class="cl"><div cl
+          ass="st"><i style="height:6.25px;background:#c2611f"></i><i sty
+          le="height:10.416666666666668px;background:#009494"></i></div><
+          em>31–60</em></div><div class="cl"><div class="st"><i style="he
+          ight:4.166666666666666px;background:#c2611f"></i><i style="heig
+          ht:6.25px;background:#009494"></i></div><em>61–90</em></div><di
+          v class="cl"><div class="st"><i style="height:2.083333333333333
+          px;background:#c2611f"></i><i style="height:4.166666666666666px
+          ;background:#009494"></i></div><em>90+</em></div></div></sectio
+          n>
+      25  <section class="card s3"><div class="ch"><div><h3>Invoice payme
+          nt status</h3><p>Invoices issued in the period</p></div><button
+           class="tv">Table</button></div><div class="hb"><span>Completed
+          </span><div><i style="width:100%;background:#009494"></i></div>
+          <b>70<small>€140k</small></b><span>Partially completed</span><d
+          iv><i style="width:21.428571428571427%;background:#009494"></i>
+          </div><b>15<small>€30k</small></b><span>Pending</span><div><i s
+          tyle="width:40%;background:#009494"></i></div><b>28<small>€56k<
+          /small></b><span>Overpaid</span><div><i style="width:4.28571428
+          5714286%;background:#009494"></i></div><b>3<small>€6k</small></
+          b><span>Requires review</span><div><i style="width:5.7142857142
+          85714%;background:#009494"></i></div><b>4<small>€8k</small></b>
+          </div></section>
+      26  <section class="card s3"><div class="ch"><div><h3>Top customers
+          </h3><p>Total invoiced, EUR</p></div><button class="tv">Table</
+          button></div><div class="hb"><span>Customer A</span><div><i sty
+          le="width:100%;background:#009494"></i></div><b>€42k</b><span>C
+          ustomer B</span><div><i style="width:85.71428571428571%;backgro
+          und:#009494"></i></div><b>€36k</b><span>Customer C</span><div><
+          i style="width:71.42857142857143%;background:#009494"></i></div
+          ><b>€30k</b><span>Customer D</span><div><i style="width:57.1428
+          5714285714%;background:#009494"></i></div><b>€24k</b><span>Cust
+          omer E</span><div><i style="width:42.857142857142854%;backgroun
+          d:#009494"></i></div><b>€18k</b></div></section>
+
+● Answered Claude's questions:
+  ⎿  · The dashboard mockup is at docs/design/dashboard-mockup.html and the spec
+     at docs/design/frontend-ux-design.md (theme gallery:
+     .claude/skills/theme-factory/theme-showcase.pdf). Do you confirm the Ocean
+     Depths theme and this layout for implementation? → Layout yes, Minimalist
+     · Your prompts name endpoints the backend doesn't have: /api/user/me,
+     /api/dashboard/kpis and /api/v1/charts/*. It does have /api/v1/users/me and
+     /api/v1/dashboard/* with real data for all eight charts. Which should the
+     frontend call? → Mock /api/v1/charts/*
+     · Generate-mockapi.md asks for donuts for payment status and bank
+     reconciliation. The mockup uses horizontal bars, which compare small shares
+     more accurately. Which do you want? → Bars (Recommended)
+
+● Layout confirmed as Modern Minimalist, with charts from /api/v1/charts/*. I'm
+  loading the React skill, checking the new palette and installing dependencies
+  for step 3. · summary
+
+● Skill(react-vite-expert)
+  ⎿  Loaded skill
+
+  Searched for 1 pattern, ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Dependencies are installed; the reordered palette failed colour-blindness
+  checks, so the UI gets the theme while charts keep the validated colours. I'm
+  writing the app now, using a small custom hook for server state as CLAUDE.md
+  specifies. · summary
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● That command exceeds Windows' length limit, so nothing ran. I'll recover the
+  same script from this session's local transcript and run it as a file.
+● Bash(cat > /tmp/x.mjs 2>/dev/null <<'EOF'
+      EOF…)
+  ⎿  50201 1647
+     devDependencies:
+     + @testing-library/dom 10.4.2
+     … +35 lines (ctrl+o to expand)
+  ⎿  Created frontend\.dockerignore +3
+      1 +node_modules                                                    
+      2 +dist                                                            
+      3 +.env*                                                           
+  ⎿  Created frontend\.env.example +2
+      1 +# Backend that the Vite dev server forwards /api to.            
+      2 +VITE_API_BASE_URL=http://localhost:8000                         
+  ⎿  Updated frontend\index.html +1 -1
+       4      <meta charset="UTF-8" />
+       5      <link rel="icon" type="image/svg+xml" href="/favicon.svg" /
+          >
+       6      <meta name="viewport" content="width=device-width, initial-
+          scale=1.0" />
+       7 -    <title>frontend</title>                                    
+       7 +    <title>Financial Analytics Portal</title>                  
+       8    </head>
+       9    <body>
+      10      <div id="root"></div>
+  ⎿  Updated frontend\package.json +3 -1
+       7      "dev": "vite",
+       8      "build": "tsc -b && vite build",
+       9      "lint": "eslint .",
+      10 -    "preview": "vite preview"                                  
+      10 +    "preview": "vite preview",                                 
+      11 +    "test": "vitest run"                                       
+      12    },
+      13    "dependencies": {
+      14      "lucide-react": "^1.83.0",
+     ...
+      20    "devDependencies": {
+      21      "@eslint/js": "^10.0.1",
+      22      "@tailwindcss/vite": "^4.3.5",
+      23 +    "@testing-library/dom": "^10.4.2",                         
+      24      "@testing-library/jest-dom": "^8.0.0",
+      25      "@testing-library/react": "^16.3.3",
+      26      "@testing-library/user-event": "^14.6.13",
+  ⎿  Updated frontend\pnpm-lock.yaml +6 -8
+      22          version: 7.18.7(@types/react@19.3.3)(react-dom@19.3.1(r
+          eact@19.3.1))(react@19.3.1)
+      23        recharts:
+      24          specifier: ^3.11.2
+      25 -        version: 3.11.2(@types/react@19.3.3)(react-dom@19.3.1(r
+         -eact@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)      
+      25 +        version: 3.11.2(@types/react@19.3.3)(react-dom@19.3.1(r
+         +eact@19.3.1))(react-is@17.0.2)(react@19.3.1)(redux@5.0.1)      
+      26      devDependencies:
+      27        '@eslint/js':
+      28          specifier: ^10.0.1
+     ...
+      30        '@tailwindcss/vite':
+      31          specifier: ^4.3.5
+      32          version: 4.3.5(vite@8.4.0)
+      33 +      '@testing-library/dom':                                  
+      34 +        specifier: ^10.4.2                                     
+      35 +        version: 10.4.2                                        
+      36        '@testing-library/jest-dom':
+      37          specifier: ^8.0.0
+      38          version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.
+          2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0))
+     ...
+      1538    react-is@17.0.2:
+      1539      resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR9
+            4C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w=
+            =}
+      1540 
+      1538 -  react-is@19.3.1:                                           
+      1539 -    resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTP
+           -W6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q=
+           -=}                                                           
+      1540 -                                                             
+      1541    react-redux@9.3.1:
+      1542      resolution: {integrity: sha512-vxMLT0lalUjbZPkoTepWyKAZbj
+            IIFssNx/CEL9lTfwQBU6XpkGSmCNdcCIrkOBUgB68uftZMnbXVb6DwGnhRKQ=
+            =}
+      1543      peerDependencies:
+     ...
+      3218 
+      3219    react-is@17.0.2: {}
+      3220 
+      3221 -  react-is@19.3.1: {}                                        
+      3222 -                                                             
+      3221    react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@
+            5.0.1):
+      3222      dependencies:
+      3223        '@types/use-sync-external-store': 0.0.6
+     ...
+      3246 
+      3247    react@19.3.1: {}
+      3248 
+      3251 -  recharts@3.11.2(@types/react@19.3.3)(react-dom@19.3.1(react
+           -@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1):       
+      3249 +  recharts@3.11.2(@types/react@19.3.3)(react-dom@19.3.1(react
+           +@19.3.1))(react-is@17.0.2)(react@19.3.1)(redux@5.0.1):       
+      3250      dependencies:
+     … +10 lines (ctrl+o to expand)
+  ⎿  … +36 files changed
+     frontend\public\icons.svg
+     frontend\src\App.css
+     frontend\src\App.tsx
+     +33 more
+
+● Build and lint pass. Step 4 is rendering tests, plus a throwaway mock server
+  in the scratchpad to view the real app in Chrome.
+
+  Made 2 scratchpad edits +33, ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● The test batch hit the same shell truncation, so I'll run it through the same
+  extraction and then look at the app.
+
+  Read 4 files, ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● The real app renders correctly, but the screenshots show two flaws, a
+  lower-cased "30 nov" badge and partner names truncated too early, plus a phone
+  shot taken before load. I'm fixing those, then setting the Docker proxy
+  target, updating the docs and running the tests. · summary
+
+● Bash(S=C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57-45
+      55-8ccd-ffcdcd16c165/scratchpad
+      cat > $S/extract.mjs <<'EOF'…)
+  ⎿                tabindex="-1"
+                 />
+                 <g
+     … +89 lines (ctrl+o to expand)
+  ⎿  Created frontend\src\App.test.tsx +85
+       1 +import { render, screen } from '@testing-library/react'        
+       2 +import userEvent from '@testing-library/user-event'            
+       3 +import { MemoryRouter } from 'react-router-dom'                
+       4 +import { describe, expect, it, vi } from 'vitest'              
+       5 +import App from './App'                                        
+       6 +import { mockBackend } from './test/backend'                   
+       7 +                                                               
+       8 +function renderApp(path = '/data') {                           
+       9 +  render(                                                      
+      10 +    <MemoryRouter initialEntries={[path]}>                     
+      11 +      <App />                                                  
+      12 +    </MemoryRouter>,                                           
+      13 +  )                                                            
+      14 +}                                                              
+      15 +                                                               
+      16 +describe('startup', () => {                                    
+      17 +  it('shows only the loader until the user is known', () => {  
+      18 +    const { paths } = mockBackend(() => new Promise<Response>((
+         +) => {}))                                                      
+      19 +    renderApp('/')                                             
+      20 +    expect(screen.getByRole('status')).toHaveTextContent('Loadi
+         +ng')                                                           
+      21 +    expect(screen.queryByRole('navigation')).not.toBeInTheDocum
+         +ent()                                                          
+      22 +    expect(paths()).toEqual(['/api/v1/users/me'])              
+      23 +  })                                                           
+      24 +                                                               
+      25 +  it.each([                                                    
+      26 +    ['an error status', () => new Response(null, { status: 503 
+         +})],                                                           
+      27 +    ['a network error', () => Promise.reject(new TypeError('fai
+         +led'))],                                                       
+      28 +    ['HTML instead of JSON', () => new Response('<html>')],    
+      29 +    ['another shape', () => Response.json({ email: 'x@example.c
+         +om' })],                                                       
+      30 +  ])('stops on %s and calls nothing else', async (_, answer) =>
+         + {                                                             
+      31 +    const { paths } = mockBackend(answer)                      
+      32 +    renderApp('/')                                             
+      33 +    expect(await screen.findByText('No response from backend'))
+         +.toBeVisible()                                                 
+      34 +    expect(screen.queryByRole('navigation')).not.toBeInTheDocum
+         +ent()                                                          
+      35 +    expect(paths()).toEqual(['/api/v1/users/me'])              
+      36 +  })                                                           
+      37 +                                                               
+      38 +  it('treats a timeout as no response', async () => {          
+      39 +    const timeout = new AbortController()                      
+      40 +    vi.spyOn(AbortSignal, 'timeout').mockReturnValue(timeout.si
+         +gnal)                                                          
+     … +45 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\components\charts\HorizontalBars.tsx +1 -1
+      18  }
+      19 
+      20  const ROW_HEIGHT = 34
+      21 -const MAX_NAME_LENGTH = 19                                     
+      21 +const MAX_NAME_LENGTH = 32                                     
+      22 
+      23  function shorten(name: string) {
+      24    return name.length > MAX_NAME_LENGTH ? `${name.slice(0, MAX_N
+          AME_LENGTH - 1)}…` : name
+  ⎿  Updated frontend\src\components\dashboard\KpiGrid.tsx +1 -1
+      11  function toCards({ metrics, period }: DashboardSummary): KpiCar
+          dProps[] {
+      12    const asOf = `As of ${formatDate(period.reporting_date)}`
+      13    const overdue = (amount: number | string | null) =>
+      14 -    amount != null && Number(amount) !== 0 ? `Past due: ${asOf.
+         -toLowerCase()}` : undefined                                    
+      14 +    amount != null && Number(amount) !== 0 ? `Past due as of ${
+         +formatDate(period.reporting_date)}` : undefined                
+      15    return [
+      16      {
+      17        title: 'Total invoiced',
+  ⎿  Created frontend\src\pages\DashboardPage.test.tsx +181
+        1 +import { fireEvent, render, screen, waitFor, within } from '@t
+          +esting-library/react'                                         
+        2 +import userEvent from '@testing-library/user-event'           
+        3 +import { describe, expect, it } from 'vitest'                 
+        4 +import { mockBackend } from '../test/backend'                 
+        5 +import { defaultRange } from '../utils/dates'                 
+        6 +import DashboardPage from './DashboardPage'                   
+        7 +                                                              
+        8 +const CHARTS = [                                              
+        9 +  'Monthly invoice trend',                                    
+       10 +  'Outstanding balances',                                     
+       11 +  'Overdue ageing',                                           
+       12 +  'Invoice payment status',                                   
+       13 +  'Top customers',                                            
+       14 +  'Top suppliers',                                            
+       15 +  'Bank reconciliation',                                      
+       16 +  'Import results',                                           
+       17 +]                                                             
+       18 +                                                              
+       19 +const card = (name: string) => screen.getByRole('region', { na
+          +me })                                                         
+       20 +const loaded = () =>                                          
+       21 +  waitFor(() => expect(screen.queryByTestId('skeleton')).not.t
+          +oBeInTheDocument())                                           
+       22 +                                                              
+       23 +async function renderLoaded() {                               
+       24 +  render(<DashboardPage />)                                   
+       25 +  await loaded()                                              
+       26 +}                                                             
+       27 +                                                              
+       28 +describe('dashboard', () => {                                 
+       29 +  it('shows skeletons while loading', () => {                 
+       30 +    mockBackend(() => new Promise<Response>(() => {}))        
+       31 +    render(<DashboardPage />)                                 
+       32 +    expect(screen.getAllByTestId('skeleton')).toHaveLength(6 +
+          + CHARTS.length)                                               
+       33 +  })                                                          
+       34 +                                                              
+       35 +  it('requests the summary and all charts with the default ran
+          +ge', async () => {                                            
+       36 +    const { urls } = mockBackend()                            
+       37 +    await renderLoaded()                                      
+       38 +    const { from, to } = defaultRange()                       
+       39 +    expect(urls).toHaveLength(1 + CHARTS.length)              
+       40 +    for (const url of urls) {                                 
+     … +141 lines (ctrl+o to expand)
+  ⎿  Created frontend\src\test\backend.ts +115
+        1 +import { vi } from 'vitest'                                   
+        2 +                                                              
+        3 +const period = { from_date: '2026-05-30', to_date: '2026-11-30
+          +' }                                                           
+        4 +const position = { reporting_date: '2026-11-30', currency: 'EU
+          +R' }                                                          
+        5 +                                                              
+        6 +const partner = (number: string, name: string) => ({          
+        7 +  partner_number: number,                                     
+        8 +  partner_name: name,                                         
+        9 +  invoice_count: 3,                                           
+       10 +  total_invoiced_eur: '300.00',                               
+       11 +  paid_amount_eur: '200.00',                                  
+       12 +  outstanding_amount_eur: '100.00',                           
+       13 +})                                                            
+       14 +                                                              
+       15 +/** Test data in the shape of the API contracts. Amounts are s
+          +trings, as Pydantic sends them. */                            
+       16 +export const responses: Record<string, unknown> = {           
+       17 +  '/users/me': { name: 'Test User', email: 'test@example.com' 
+          +},                                                            
+       18 +  '/dashboard/summary': {                                     
+       19 +    period: { ...period, reporting_date: '2026-11-30' },      
+       20 +    currency: 'EUR',                                          
+       21 +    metrics: {                                                
+       22 +      total_invoiced_eur: '9007199254740993.10',              
+       23 +      outstanding_receivables_eur: '1500.50',                 
+       24 +      outstanding_payables_eur: null,                         
+       25 +      overdue_receivables_eur: '250.00',                      
+       26 +      overdue_payables_eur: '0.00',                           
+       27 +      total_invoices: 45,                                     
+       28 +      unmatched_transactions: 28,                             
+       29 +      import_errors: 5,                                       
+       30 +      last_imported_at: '2026-11-30T12:30:00Z',               
+       31 +      latest_record_at: '2026-11-29T12:45:00Z',               
+       32 +      latest_invoice_date: '2026-11-28',                      
+       33 +      latest_booking_date: '2026-11-27',                      
+       34 +      latest_fx_rate_date: '2026-11-26',                      
+       35 +      latest_partner_date: null,                              
+       36 +      records_missing_fx_rate: 2,                             
+       37 +    },                                                        
+       38 +  },                                                          
+       39 +  '/charts/invoice-trend': {                                  
+       40 +    period,                                                   
+     … +75 lines (ctrl+o to expand)
+  ⎿  … +2 files changed
+     frontend\src\test\setup.ts
+     frontend\src\utils\utils.test.ts
+
+● Bash(git diff --stat -- docker-compose.yml; cat > frontend/README.md <<'EOF'
+      # Frontend…)
+  ⎿  warning: in the working copy of 'docker-compose.yml', LF will be repla
+     ced by CRLF the next time Git touches it
+      docker-compose.yml | 21 +++++++++++----------
+     … +8 lines (ctrl+o to expand)
+  ⎿  Updated frontend\README.md +12 -71
+       1 -# React + TypeScript + Vite                                    
+       1 +# Frontend                                                     
+       2 
+       3 -This template provides a minimal setup to get React working in 
+         -Vite with HMR and some ESLint rules.                           
+       3 +React, TypeScript and Vite dashboard. Design: `docs/design/fron
+         +tend-ux-design.md`.                                            
+       4 
+       5 -Currently, two official plugins are available:                 
+       5 +    pnpm install                                               
+       6 +    pnpm dev      # http://localhost:5173                      
+       7 +    pnpm test                                                  
+       8 +    pnpm lint                                                  
+       9 +    pnpm build                                                 
+      10 
+       7 -- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-
+         -react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.r
+         -s)                                                             
+       8 -- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plu
+         -gin-react/blob/main/packages/plugin-react-swc) uses [SWC](https
+         -://swc.rs/)                                                    
+      11 +The dev server forwards `/api` to `VITE_API_BASE_URL`, by defau
+         +lt `http://localhost:8000`.                                    
+      12 +Copy `.env.example` to `.env` to change it. A deployed build ne
+         +eds a web server that                                          
+      13 +forwards `/api` and serves `index.html` for unknown paths.     
+      14 
+      10 -## React Compiler                                              
+      11 -                                                               
+      12 -The React Compiler is not enabled on this template because of i
+         -ts impact on dev & build performances. To add it, see [this doc
+         -umentation](https://react.dev/learn/react-compiler/installation
+         -).                                                             
+      13 -                                                               
+      14 -## Expanding the ESLint configuration                          
+      15 -                                                               
+      16 -If you are developing a production application, we recommend up
+         -dating the configuration to enable type-aware lint rules:      
+      17 -                                                               
+      18 -```js                                                          
+      19 -export default defineConfig([                                  
+      20 -  globalIgnores(['dist']),                                     
+      21 -  {                                                            
+      22 -    files: ['**/*.{ts,tsx}'],                                  
+      23 -    extends: [                                                 
+      24 -      // Other configs...                                      
+      25 -                                                               
+      26 -      // Remove tseslint.configs.recommended and replace with t
+         -his                                                            
+      27 -      tseslint.configs.recommendedTypeChecked,                 
+      28 -      // Alternatively, use this for stricter rules            
+      29 -      tseslint.configs.strictTypeChecked,                      
+      30 -      // Optionally, add this for stylistic rules              
+     … +47 lines (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+● Four tests are failing: one is my own assertion about the chart label
+  wrapping, and I'm checking the other three. I'm driving Chrome over CDP to
+  rule out a real phone-screenshot bug, and moving the doc edits to Node since
+  Python isn't installed. · summary
+
+  Made 2 scratchpad edits +64, read 1 file, ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Four tests fail on timing and a wrapped label rather than on the app itself,
+  so I'll fix the tests without loosening their checks, then rerun the suite
+  from the repo root. · summary
+
+● Bash(cat > "C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac
+      57-4555-8ccd-ffcdcd16c165/scratchpad/fix.mjs" <<'EOF'
+      import fs from 'fs'…)
+  ⎿   Test Files  3 passed (3)
+           Tests  39 passed (39)
+      Test Files  3 passed (3)
+     … +19 lines (ctrl+o to expand)
+  ⎿  Updated docker-compose.yml +2
+      59      container_name: app_frontend
+      60      ports:
+      61        - "127.0.0.1:5173:5173"
+      62 +    environment:                                               
+      63 +      VITE_API_BASE_URL: http://backend:8000                   
+      64      depends_on:
+      65        db:
+      66          condition: service_healthy
+  ⎿  Updated docs\design\frontend-ux-design.md +19 -24
+       1  # Frontend UX design
+       2 
+       3 -Status: **proposed, waiting for confirmation**. Mockup: `dashbo
+         -ard-mockup.html`                                               
+       4 -(open it in a browser; its numbers are made up).               
+       3 +Status: **confirmed on 30 November 2026**: this layout, Modern 
+         +Minimalist, bars for status                                    
+       4 +charts, and the `/api/v1/charts/*` contract. The mockup `dashbo
+         +ard-mockup.html` shows the                                     
+       5 +layout only; it still has the colours of the earlier Ocean Dept
+         +hs proposal.                                                   
+       6 
+       6 -## Theme: Ocean Depths                                         
+       7 +## Theme: Modern Minimalist                                    
+       8 
+       9  | Token | Value | Use |
+      10  | --- | --- | --- |
+      10 -| Deep Navy | `#1a2332` | Header, main text |                  
+      11 -| Teal | `#2d8b8b` | Theme accent; decoration only, 4.06:1 on w
+         -hite |                                                         
+      12 -| Teal dark | `#1f7272` | Links and buttons, 5.66:1 on white | 
+      13 -| Seafoam | `#a8dadc` | Secondary text on navy, 10.3:1 |       
+      14 -| Cream | `#f1faee` | Text on navy; page background is the ligh
+         -ter `#f6faf5` |                                                
+      15 -| Muted ink | `#54616f` | Secondary text, 6.33:1 on white |    
+      11 +| Charcoal | `#36454f` | Header, main text, buttons, 9.9:1 on w
+         +hite |                                                         
+      12 +| Slate Gray | `#708090` | Borders and icons, 4.05:1 on white |
+      13 +| Muted ink | `#566472` | Secondary text, 6.07:1 on white |    
+      14 +| Light Gray | `#d3d3d3` | Dividers, text on charcoal at 6.6:1 
+         +|                                                              
+      15 +| White | `#ffffff` | Cards; page background is `#f5f6f7` |    
+      16 
+      17  Font: DejaVu Sans, then Verdana and the system sans-serif. Spac
+          ing steps are 8 px.
+      18 
+     ...
+      60 
+      61  ## API mapping
+      62 
+      63 -The prompt's paths differ from the backend. Proposed mapping, w
+         -ithout backend changes                                         
+      64 -(prefix `/api/v1`, parameters `from_date` and `to_date`):      
+      63 +Prefix `/api/v1`. All but the first take `from_date` and `to_da
+         +te`.                                                           
+      64 
+      66 -| UI | Endpoint |                                              
+      67 -| --- | --- |                                                  
+      68 -| Startup check | `/users/me` |                                
+      69 -| KPIs, metadata, outstanding balances, details | `/dashboard/s
+         -ummary` |                                                      
+      70 -| Invoice trend | `/dashboard/charts/invoice-trend` |          
+      71 -| Overdue ageing | `/dashboard/charts/overdue-ageing` |        
+     … +16 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\App.test.tsx +10 -1
+       1  import { render, screen } from '@testing-library/react'
+       2  import userEvent from '@testing-library/user-event'
+       3  import { MemoryRouter } from 'react-router-dom'
+       4 -import { describe, expect, it, vi } from 'vitest'              
+       4 +import { beforeAll, describe, expect, it, vi } from 'vitest'   
+       5  import App from './App'
+       6  import { mockBackend } from './test/backend'
+       7 
+       8 +// Lazy chunks are slow on their first import.                 
+       9 +beforeAll(() =>                                                
+      10 +  Promise.all([                                                
+      11 +    import('./pages/DashboardPage'),                           
+      12 +    import('./pages/DataPage'),                                
+      13 +    import('./pages/HistoryPage'),                             
+      14 +  ]),                                                          
+      15 +)                                                              
+      16 +                                                               
+      17  function renderApp(path = '/data') {
+      18    render(
+      19      <MemoryRouter initialEntries={[path]}>
+  ⎿  Updated frontend\src\pages\DashboardPage.test.tsx +5 -3
+      17  ]
+      18 
+      19  const card = (name: string) => screen.getByRole('region', { nam
+          e })
+      20 +// Recharts draws its bars after the data has been rendered.   
+      21 +const bars = (name: string) => card(name).querySelectorAll('pat
+         +h.recharts-rectangle')                                         
+      22  const loaded = () =>
+      23    waitFor(() => expect(screen.queryByTestId('skeleton')).not.to
+          BeInTheDocument())
+      24 
+     ...
+      68    it.each(CHARTS)('draws %s and offers it as a table', async (n
+          ame) => {
+      69      mockBackend()
+      70      await renderLoaded()
+      69 -    expect(card(name).querySelectorAll('path.recharts-rectangle
+         -').length).toBeGreaterThan(0)                                  
+      71 +    await waitFor(() => expect(bars(name).length).toBeGreaterTh
+         +an(0))                                                         
+      72      await userEvent.click(screen.getByRole('button', { name: `S
+          how table: ${name}` }))
+      73      expect(within(card(name)).getByRole('table')).toBeVisible()
+      74    })
+     ...
+      76    it('draws two partners with the same name as two bars', async
+           () => {
+      77      mockBackend()
+      78      await renderLoaded()
+      77 -    const bars = card('Top customers').querySelectorAll('path.r
+         -echarts-rectangle')                                            
+      78 -    expect(bars).toHaveLength(2)                               
+      79 +    await waitFor(() => expect(bars('Top customers')).toHaveLen
+         +gth(2))                                                        
+      80    })
+      81 
+      82    it('shows transactions left out of the bank totals', async ()
+           => {
+     ...
+      171        })
+      172      })
+      173      await renderLoaded()
+      174 +    await userEvent.click(screen.getByRole('button', { name: '
+          +Show table: Top suppliers' }))                                
+      175      const input = screen.getByLabelText('From')
+      176      fireEvent.change(input, { target: { value: '2019-01-01' }
+           })
+      177      fireEvent.change(input, { target: { value: '2020-01-01' }
+           })
+
+  Read 1 file (ctrl+o to expand)
+
+● All 39 tests pass, three runs in a row. The phone's charts look blank in this
+  capture even though 72 bars are in the DOM, so I'm checking at full height and
+  after real scrolling and resizing rather than assuming it's a capture
+  artifact. · summary
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+● The frontend is built: the startup gate, layout and dashboard work, and the
+  Data and History pages are empty placeholders. The eight charts will show an
+  error with Retry for now, because you chose /api/v1/charts/* and the backend
+  doesn't have those endpoints yet. The startup check, KPIs, dates and details
+  use endpoints that already exist.
+
+  I followed the steps in your prompt:
+
+  Step: 1. Theme
+  Skill: theme-factory
+  Result: Modern Minimalist, your choice
+  ────────────────────────────────────────
+  Step: 2. UX design
+  Skill: ux-designer, dataviz
+  Result: Spec (docs/design/frontend-ux-design.md) and mockup
+    (docs/design/dashboard-mockup.html), confirmed by you. The mockup still
+    has the earlier colours.
+  ────────────────────────────────────────
+  Step: 3. Build
+  Skill: react-vite-expert
+  Result: App in frontend/src
+  ────────────────────────────────────────
+  Step: 4. Tests
+  Skill: react-vite-expert
+  Result: Rendering tests for startup, navigation, dashboard and date filter
+
+  Checks
+
+  - Tests and build: all 39 tests pass, and pnpm build and pnpm lint report no
+    errors.
+  - In Chrome: I ran the app through the Vite proxy against a throwaway mock
+    server kept outside the repo. There was no sideways scrolling from 320 to
+    1920 px and no console errors. The "No response from backend" screen appears
+    when the backend is down.
+  - Not tested: your real backend and the Docker containers, because Docker
+    wasn't running. For Docker I only checked that the compose file is valid.
+
+  Choices to know about
+
+  - API paths: your prompt's /api/user/me, /api/dashboard/kpis and
+    /api/dashboard/metadata don't exist. I used /api/v1/users/me, and
+    /api/v1/dashboard/summary for both KPIs and dates.
+  - No KPI trend badges: the API returns no comparison period. Overdue KPIs get
+    a warning badge instead.
+  - Missing data: missing amounts show "Not available", never zero, and totals
+    without exchange rates are marked as partial. In the mock contract, only the
+    bank chart reports missing rates, so the other charts can't show that.
+  - Chart colours: they are separate from the gray theme and pass the
+    colour-blindness and contrast checks.
+  - No TanStack Query: CLAUDE.md asks to avoid large state libraries, so a small
+    hook handles loading.
+
+  Other files changed
+
+  - docker-compose.yml: the frontend container now forwards API calls to the
+    backend container.
+  - frontend/.dockerignore: keeps your Windows node_modules out of the image.
+  - frontend/README.md: replaces the template text.
+  - I deleted the unused Vite starter files (App.css, src/assets, icons.svg).
+    Nothing is committed.
+
+  To run it, use pnpm dev in frontend/ with the backend on port 8000.
+
+  The next step for the dashboard is building the /api/v1/charts/* endpoints
+  from generate-mockapi.md (prompts/generate-mockapi.md). That prompt returns
+  mock figures, so label them as sample data in the UI: CLAUDE.md forbids
+  presenting them as real results.
+
+> In Data page
+  Add tabs with all resources (invoices, partners etc).
+  reusable Datatable for data and history page
+
+  In history page add import history and import errors
+  ⎿  Interrupted · What should Claude do instead?
+
+> In Data page
+  Add tabs with all resources (invoices, partners etc).
+  reusable Datatable for data and history page
+
+  In history page add tabs import history and import errors
+  Datatable with  backend pagination
+
+  Refer @backend/openapi.json  for api response
+  ⎿  Read backend\openapi.json (1 line)
+
+● First I'll check what changed since my last turn, and whether the spec still
+  matches the code. The attached openapi.json still shows /dashboard/summary as
+  a placeholder, so it's an older snapshot.
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+● The backend is running with the new charts endpoints, and the KPI path is now
+  /dashboard/kpi, which broke one existing test that I'll fix. Next I'm
+  comparing the live API against openapi.json, checking structure only.
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The running backend is an older image with no /charts or /dashboard routes,
+  and its database is empty, so only the empty state can be verified. The list
+  schemas still match, so I'll build on them, and I'm checking why app_frontend
+  exited with an error. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The container fails because docker-compose.yml now mounts the repo root over
+  the app, so no dev script is found; that edit is yours, so I'm leaving it and
+  will report it. Next I'm checking the shared table, tabs and both pages.
+  · summary
+
+● Write(frontend\src\types\records.ts)
+  ⎿  Wrote 121 lines to frontend\src\types\records.ts
+       1 /** List responses, following backend/openapi.json. Decimals are
+          exact strings. */
+       2
+       3 export interface Pagination {
+       4   page: number
+       5   count: number
+       6   total: number
+       7   total_pages: number
+       8 }
+       9
+     … +112 lines (ctrl+o to expand)
+
+● Write(frontend\src\services\records.ts)
+  ⎿  Wrote 45 lines to frontend\src\services\records.ts
+       1 import type {
+       2   BankTransaction,
+       3   ChartOfAccount,
+       4   FxRate,
+       5   ImportError,
+       6   ImportRun,
+       7   Invoice,
+       8   ListLoader,
+       9   Page,
+      10   Partner,
+     … +35 lines (ctrl+o to expand)
+
+● Write(frontend\src\components\ui\DateField.tsx)
+  ⎿  Wrote 24 lines to frontend\src\components\ui\DateField.tsx
+       1 interface Props {
+       2   label: string
+       3   value: string
+       4   /** Id of the message that describes why the value is invalid.
+          */
+       5   errorId?: string
+       6   onChange: (value: string) => void
+       7 }
+       8
+       9 export function DateField({ label, value, errorId, onChange }: P
+     … +16 lines (ctrl+o to expand)
+
+● Write(frontend\src\components\ui\Tabs.tsx)
+  ⎿  Wrote 73 lines to frontend\src\components\ui\Tabs.tsx
+       1 import { useId, useRef, type KeyboardEvent, type ReactNode } fro
+         m 'react'
+       2
+       3 export interface TabItem {
+       4   id: string
+       5   label: string
+       6 }
+       7
+       8 interface Props {
+       9   label: string
+     … +64 lines (ctrl+o to expand)
+● Write(frontend\src\components\ui\StatusBadge.tsx)
+  ⎿  Wrote 42 lines to frontend\src\components\ui\StatusBadge.tsx
+       1 import { CircleCheck, CircleX, LoaderCircle, TriangleAlert } fro
+         m 'lucide-react'
+       2 import { formatStatus } from '../../utils/format'
+       3
+       4 type Tone = 'good' | 'warning' | 'bad' | 'neutral'
+       5
+       6 const TONES = {
+       7   good: { icon: CircleCheck, style: 'bg-success-bg text-success'
+          },
+       8   warning: { icon: TriangleAlert, style: 'bg-warning-bg text-war
+     … +35 lines (~1 KB) (ctrl+o to expand)
+
+● Write(frontend\src\components\table\DataTable.tsx)
+  ⎿  Wrote 161 lines to frontend\src\components\table\DataTable.tsx
+       1 import { RotateCcw } from 'lucide-react'
+       2 import { useCallback, useId, useState, type ReactNode } from 're
+         act'
+       3 import { useApi } from '../../hooks/useApi'
+       4 import type { ListLoader } from '../../types/records'
+       5 import { optionalRangeError } from '../../utils/dates'
+       6 import { DateField } from '../ui/DateField'
+       7 import { ErrorMessage } from '../ui/ErrorMessage'
+       8 import { Skeleton } from '../ui/Skeleton'
+       9 import { DEFAULT_PAGE_SIZE } from './pageSizes'
+     … +152 lines (ctrl+o to expand)
+
+● Write(frontend\src\components\table\pageSizes.ts)
+  ⎿  Wrote 3 lines to frontend\src\components\table\pageSizes.ts
+      1 /** The backend accepts up to 500. */
+      2 export const PAGE_SIZES = [25, 50, 100, 250]
+      3 export const DEFAULT_PAGE_SIZE = 25
+
+● Write(frontend\src\components\table\Pager.tsx)
+  ⎿  Wrote 75 lines to frontend\src\components\table\Pager.tsx
+       1 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight
+         } from 'lucide-react'
+       2 import type { Pagination } from '../../types/records'
+       3 import { formatCount } from '../../utils/format'
+       4 import { PAGE_SIZES } from './pageSizes'
+       5
+       6 interface Props {
+       7   /** Of the last response. */
+       8   pagination: Pagination
+       9   /** The requested page and size, ahead of `pagination` while l
+     … +67 lines (~2 KB) (ctrl+o to expand)
+
+● Write(frontend\src\components\table\columns.tsx)
+  ⎿  Wrote 148 lines to frontend\src\components\table\columns.tsx
+       1 import type {
+       2   BankTransaction,
+       3   ChartOfAccount,
+       4   FxRate,
+       5   ImportError,
+       6   ImportRun,
+       7   Invoice,
+       8   Partner,
+       9 } from '../../types/records'
+      10 import {
+     … +138 lines (ctrl+o to expand)
+
+● Write(frontend\src\hooks\useTab.ts)
+  ⎿  Wrote 11 lines to frontend\src\hooks\useTab.ts
+       1 import { useSearchParams } from 'react-router-dom'
+       2 import type { TabItem } from '../components/ui/Tabs'
+       3
+       4 /** The tab in the URL, so that reload, links and the back butto
+         n work. */
+       5 export function useTab(items: TabItem[]) {
+       6   const [params, setParams] = useSearchParams()
+       7   const requested = params.get('tab')
+       8   const active = items.find(({ id }) => id === requested)?.id ??
+          items[0].id
+     … +3 lines (ctrl+o to expand)
+
+● Write(frontend\src\pages\DataPage.tsx)
+  ⎿  Added 92 lines, removed 2 lines
+       1 +import type { ReactElement } from 'react'                      
+       2 +import {                                                       
+       3 +  ACCOUNT_COLUMNS,                                             
+       4 +  FX_RATE_COLUMNS,                                             
+       5 +  INVOICE_COLUMNS,                                             
+       6 +  PARTNER_COLUMNS,                                             
+       7 +  TRANSACTION_COLUMNS,                                         
+       8 +} from '../components/table/columns'                           
+       9 +import { DataTable } from '../components/table/DataTable'      
+      10 +import { Tabs, type TabItem } from '../components/ui/Tabs'     
+      11 +import { useTab } from '../hooks/useTab'                       
+      12 +import * as records from '../services/records'                 
+      13 +                                                               
+      14 +// Each table has its own key, so switching tabs resets page an
+         +d filter.                                                      
+      15 +const TABS: (TabItem & { table: ReactElement })[] = [          
+      16 +  {                                                            
+      17 +    id: 'partners',                                            
+      18 +    label: 'Partners',                                         
+      19 +    table: (                                                   
+      20 +      <DataTable                                               
+      21 +        key="partners"                                         
+      22 +        label="Partners"                                       
+      23 +        dateLabel="Created"                                    
+      24 +        columns={PARTNER_COLUMNS}                              
+      25 +        load={records.getPartners}                             
+      26 +        rowKey={(row) => row.partner_no}                       
+      27 +      />                                                       
+      28 +    ),                                                         
+      29 +  },                                                           
+      30 +  {                                                            
+      31 +    id: 'invoices',                                            
+      32 +    label: 'Invoices',                                         
+      33 +    table: (                                                   
+      34 +      <DataTable                                               
+      35 +        key="invoices"                                         
+      36 +        label="Invoices"                                       
+      37 +        dateLabel="Invoice date"                               
+      38 +        columns={INVOICE_COLUMNS}                              
+      39 +        load={records.getInvoices}                             
+      40 +        rowKey={(row) => row.invoice_no}                       
+      41 +      />                                                       
+      42 +    ),                                                         
+      43 +  },                                                           
+      44 +  {                                                            
+      45 +    id: 'transactions',                                        
+      46 +    label: 'Transactions',                                     
+      47 +    table: (                                                   
+      48 +      <DataTable                                               
+      49 +        key="transactions"                                     
+      50 +        label="Transactions"                                   
+      51 +        dateLabel="Booking date"                               
+      52 +        columns={TRANSACTION_COLUMNS}                          
+      53 +        load={records.getBankTransactions}                     
+      54 +        rowKey={(row) => row.id}                               
+      55 +      />                                                       
+      56 +    ),                                                         
+      57 +  },                                                           
+      58 +  {                                                            
+      59 +    id: 'forex-rates',                                         
+      60 +    label: 'Forex Rate',                                       
+      61 +    table: (                                                   
+      62 +      <DataTable                                               
+      63 +        key="forex-rates"                                      
+      64 +        label="Forex rates"                                    
+      65 +        dateLabel="Rate date"                                  
+      66 +        columns={FX_RATE_COLUMNS}                              
+      67 +        load={records.getFxRates}                              
+      68 +        rowKey={(row) => row.id}                               
+      69 +      />                                                       
+      70 +    ),                                                         
+      71 +  },                                                           
+      72 +  {                                                            
+      73 +    id: 'accounts',                                            
+      74 +    label: 'Chart of Accounts',                                
+      75 +    table: (                                                   
+      76 +      <DataTable                                               
+      77 +        key="accounts"                                         
+      78 +        label="Chart of accounts"                              
+      79 +        dateLabel="Imported (UTC day)"                         
+      80 +        columns={ACCOUNT_COLUMNS}                              
+      81 +        load={records.getChartOfAccounts}                      
+      82 +        rowKey={(row) => row.account_code}                     
+      83 +      />                                                       
+      84 +    ),                                                         
+      85 +  },                                                           
+      86 +]                                                              
+      87 +                                                               
+      88  export default function DataPage() {
+      89 +  const { active, setActive } = useTab(TABS)                   
+      90    return (
+      91      <>
+       4 -      <h1 className="text-xl font-bold">Data</h1>              
+       5 -      <p className="mt-2 text-muted">This page will be implemen
+         -ted in the next step.</p>                                      
+      92 +      <h1 className="mb-4 text-xl font-bold">Data</h1>         
+      93 +      <Tabs label="Data" items={TABS} active={active} onChange=
+         +{setActive}>                                                   
+      94 +        {TABS.find(({ id }) => id === active)?.table}          
+      95 +      </Tabs>                                                  
+      96      </>
+      97    )
+      98  }
+
+● Write(frontend\src\pages\HistoryPage.tsx)
+  ⎿  Added 52 lines, removed 2 lines
+       1 +import { useMemo } from 'react'                                
+       2 +import { IMPORT_ERROR_COLUMNS, importRunColumns } from '../comp
+         +onents/table/columns'                                          
+       3 +import { DataTable } from '../components/table/DataTable'      
+       4 +import { Tabs } from '../components/ui/Tabs'                   
+       5 +import { useTab } from '../hooks/useTab'                       
+       6 +import { getImportHistory, importErrors } from '../services/rec
+         +ords'                                                          
+       7 +                                                               
+       8 +const TABS = [                                                 
+       9 +  { id: 'history', label: 'Import History' },                  
+      10 +  { id: 'errors', label: 'Import Errors' },                    
+      11 +]                                                              
+      12 +                                                               
+      13  export default function HistoryPage() {
+      14 +  const { active, setActive, params, setParams } = useTab(TABS)
+      15 +  const runId = params.get('run')                              
+      16 +  const loadErrors = useMemo(() => importErrors(runId), [runId]
+         +)                                                              
+      17 +                                                               
+      18    return (
+      19      <>
+       4 -      <h1 className="text-xl font-bold">History</h1>           
+       5 -      <p className="mt-2 text-muted">This page will be implemen
+         -ted in the next step.</p>                                      
+      20 +      <h1 className="mb-4 text-xl font-bold">History</h1>      
+      21 +      <Tabs label="History" items={TABS} active={active} onChan
+         +ge={setActive}>                                                
+      22 +        {active === 'history' ? (                              
+      23 +          <DataTable                                           
+      24 +            key="history"                                      
+      25 +            label="Import history"                             
+      26 +            dateLabel="Started (UTC day)"                      
+      27 +            columns={importRunColumns((run) => setParams({ tab:
+         + 'errors', run: run.id }))}                                    
+      28 +            load={getImportHistory}                            
+      29 +            rowKey={(row) => row.id}                           
+      30 +          />                                                   
+      31 +        ) : (                                                  
+      32 +          <>                                                   
+      33 +            {runId && (                                        
+      34 +              <p className="mb-4 flex flex-wrap items-center ga
+         +p-x-4 rounded-lg bg-active px-4 py-2 text-xs">                 
+      35 +                <span className="break-all">Only errors of impo
+         +rt run {runId}</span>                                          
+      36 +                <button                                        
+      37 +                  type="button"                                
+      38 +                  onClick={() => setActive('errors')}          
+      39 +                  className="min-h-8 font-bold underline"      
+      40 +                >                                              
+      41 +                  Show all errors                              
+      42 +                </button>                                      
+      43 +              </p>                                             
+      44 +            )}                                                 
+      45 +            <DataTable                                         
+      46 +              key={`errors-${runId}`}                          
+      47 +              label="Import errors"                            
+      48 +              dateLabel="Recorded (UTC day)"                   
+      49 +              columns={IMPORT_ERROR_COLUMNS}                   
+      50 +              load={loadErrors}                                
+      51 +              rowKey={(row) => row.id}                         
+      52 +            />                                                 
+      53 +          </>                                                  
+      54 +        )}                                                     
+      55 +      </Tabs>                                                  
+      56      </>
+      57    )
+      58  }
+
+● Write(frontend\src\pages\RecordPages.test.tsx)
+  ⎿  Wrote 355 lines to frontend\src\pages\RecordPages.test.tsx
+       1 import { fireEvent, render, screen, waitFor, within } from '@tes
+         ting-library/react'
+       2 import userEvent from '@testing-library/user-event'
+       3 import { MemoryRouter } from 'react-router-dom'
+       4 import { beforeAll, describe, expect, it } from 'vitest'
+       5 import App from '../App'
+       6 import { mockBackend } from '../test/backend'
+       7
+       8 beforeAll(() => Promise.all([import('./DataPage'), import('./His
+         toryPage')]))
+     … +347 lines (ctrl+o to expand)
+
+  Made 1 scratchpad edit +35 (ctrl+o to expand)
+
+● Bash(S=C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57-45
+      55-8ccd-ffcdcd16c165/scratchpad
+      node $S/wire.mjs && cd frontend && pnpm build 2>&1 | gr…)
+  ⎿  ✓ built in 3.69s
+     $ eslint .
+     lint=0
+     … +19 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\components\dashboard\FilterBar.tsx +8 -12
+      1  import { RotateCcw } from 'lucide-react'
+      2  import type { DateRange, KpiMetrics } from '../../types/api'
+      3  import { formatTimestamp } from '../../utils/format'
+      4 +import { DateField } from '../ui/DateField'                     
+      5 
+      6  interface Props {
+      7    range: DateRange
+     ...
+      25        <div>
+      26          <div className="flex flex-wrap items-end gap-2">
+      27            {(['from', 'to'] as const).map((key) => (
+      27 -            <label key={key} className="text-xs text-muted">   
+      28 -              {key === 'from' ? 'From' : 'To'}                 
+      29 -              <input                                           
+      30 -                type="date"                                    
+      31 -                value={range[key]}                             
+      32 -                max="9999-12-31"                               
+      33 -                aria-invalid={error ? true : undefined}        
+      34 -                aria-describedby={error ? 'range-error' : undef
+         -ined}                                                          
+      35 -                onChange={(event) => onChange({ ...range, [key]
+         -: event.target.value })}                                       
+      36 -                className="mt-1 block h-10 rounded-lg border bo
+         -rder-slate bg-white px-2 text-sm text-charcoal"                
+      37 -              />                                               
+      38 -            </label>                                           
+      28 +            <DateField                                         
+      29 +              key={key}                                        
+      30 +              label={key === 'from' ? 'From' : 'To'}           
+      31 +              value={range[key]}                               
+      32 +              errorId={error && 'range-error'}                 
+      33 +              onChange={(value) => onChange({ ...range, [key]: 
+         +value })}                                                      
+      34 +            />                                                 
+      35            ))}
+      36            <button
+      37              type="button"
+  ⎿  Updated frontend\src\index.css +3
+      10    --color-page: #f5f6f7;
+      11    --color-active: #e6e9ec;
+      12    --color-danger: #b42318;
+      13 +  --color-danger-bg: #fdeceb;                                  
+      14 +  --color-success: #1a6b3c;                                    
+      15 +  --color-success-bg: #e3f4ea;                                 
+      16    --color-warning: #8a5300;
+      17    --color-warning-bg: #fff4de;
+      18  }
+  ⎿  Updated frontend\src\pages\DashboardPage.test.tsx +1 -1
+      113 
+      114    it('shows no amounts when the summary fails', async () => {
+      115      mockBackend((url) =>
+      116 -      url.pathname.endsWith('/summary') ? new Response(null, {
+          - status: 500 }) : undefined,                                  
+      116 +      url.pathname.endsWith('/dashboard/kpi') ? new Response(n
+          +ull, { status: 500 }) : undefined,                            
+      117      )
+      118      await renderLoaded()
+      119      expect(within(card('Key figures')).getByRole('alert')).toH
+           aveTextContent('status 500')
+  ⎿  Updated frontend\src\services\api.ts +9 -9
+      25    }
+      26  }
+      27 
+      28 -async function get(                                            
+      28 +export async function get(                                     
+      29    path: string,
+      30    signal: AbortSignal,
+      31 -  range?: DateRange,                                           
+      31 +  params?: Record<string, string>,                             
+      32  ): Promise<unknown> {
+      33 -  const query = range                                          
+      34 -    ? `?${new URLSearchParams({ from_date: range.from, to_date:
+         - range.to })}`                                                 
+      35 -    : ''                                                       
+      33 +  const query = params ? `?${new URLSearchParams(params)}` : ''
+      34    let response: Response
+      35    let body: unknown
+      36    try {
+     ...
+      51    return body
+      52  }
+      53 
+      56 -function isObject(value: unknown): value is Record<string, unkn
+         -own> {                                                         
+      54 +const rangeParams = ({ from, to }: DateRange) => ({ from_date: 
+         +from, to_date: to })                                           
+      55 +                                                               
+      56 +export function isObject(value: unknown): value is Record<strin
+         +g, unknown> {                                                  
+      57    return typeof value === 'object' && value !== null
+      58  }
+      59 
+      60 -const unexpected = () => new ApiError('The server sent an unexp
+         -ected response.')                                              
+      60 +export const unexpected = () => new ApiError('The server sent a
+         +n unexpected response.')                                       
+      61 
+      62  /** Stops a response of another shape before it reaches a chart
+          . */
+      63  async function getChart<R extends ChartResponse<unknown>>(
+     ...
+      65    range: DateRange,
+      66    signal: AbortSignal,
+      67  ): Promise<R> {
+      68 -  const body = await get(`/charts/${path}`, signal, range)     
+      68 +  const body = await get(`/charts/${path}`, signal, rangeParams
+         +(range))                                                       
+      69    if (!isObject(body) || !Array.isArray(body.items)) throw unex
+          pected()
+      70    return body as unknown as R
+      71  }
+     … +8 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\utils\dates.ts +7
+      23    if (from > to) return 'From must not be after To.'
+      24    return undefined
+      25  }
+      26 +                                                               
+      27 +/** Like rangeError, but either date may be empty. */          
+      28 +export function optionalRangeError({ from, to }: DateRange): st
+         +ring | undefined {                                             
+      29 +  if ((from && from < '1900') || (to && to < '1900')) return 'E
+         +nter a complete date.'                                         
+      30 +  if (from && to && from > to) return 'From must not be after T
+         +o.'                                                            
+      31 +  return undefined                                             
+      32 +}                                                              
+  ⎿  … +1 file changed
+     frontend\src\utils\format.ts
+
+● Build and lint pass, but the test workers aborted with exit 134 even in files
+  I barely touched. I'm checking whether this machine ran out of memory or my
+  code is looping endlessly. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● All 60 tests pass when run file by file, and the parallel runs failed only
+  because the machine is short on memory. I'm confirming with one worker, then
+  checking the pages in Chrome. · summary
+
+  Read 3 files, ran 1 shell command · 3 failed (ctrl+o to expand)
+
+● 60 of 60 pass. But the real-backend run hung and shows neither a status nor an
+  alert, which means the page never loaded. I'll stop it and find out why.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The backend is healthy; the Vite dev server died from low memory (0.4 GB
+  free), so I'm stopping only my own processes and checking the production build
+  with a small static server instead. · summary
+
+● Stop Task
+  ⎿  S=C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57
+     -4555-8ccd-ffcdcd16c165/scratchpad
+     DEBUG_PRINT_LIMIT=0 NO_COLOR=1 pnpm vitest run --maxWork… · stopped
+
+  Read 3 files, ran 1 shell command (ctrl+o to expand)
+
+● Both pages work against the real backend and with rows. Last, I'll update the
+  docs and confirm nothing of mine is still running.
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● The Data and History pages are done, and both use one reusable table with
+  backend pagination.
+
+  What you get
+
+  - Data page: tabs for Partners (opens first), Invoices, Transactions, Forex
+    Rate and Chart of Accounts.
+  - History page: tabs for Import History and Import Errors. Each import run
+    also has a "Show" link that lists only that run's errors, and warnings are
+    marked separately from errors.
+  - DataTable (frontend/src/components/table/DataTable.tsx): paging, page size
+    (25 to 250) and a date filter all run in the backend. It has loading, empty
+    and error states with Retry. The open tab is kept in the URL.
+  - Amounts: decimals are never rounded through JavaScript numbers, and FX rates
+    appear exactly as the API sends them.
+  - No sorting or search: openapi.json has no parameters for them, and doing it
+    in the browser would only cover the visible page. To get them, the backend
+    needs to support them first.
+
+  Checks
+
+  - Tests and build: all 60 tests pass, 21 of them new, and build and lint have
+    no errors. Your PC was low on memory and the parallel test run crashed, so
+    use pnpm test --maxWorkers=1 if that happens.
+  - In Chrome: I checked the production build on every tab, against your real
+    backend and against made-up rows. There were no console errors, and no
+    sideways page scrolling at 1360 px or at 320 px (Invoices tab).
+  - Not tested: real rows, because your database is empty. Every real list
+    correctly showed "0 records".
+
+  I also fixed one dashboard test that still used /dashboard/summary, which has
+  since been renamed to /dashboard/kpi. The UX spec
+  (docs/design/frontend-ux-design.md) and frontend README (frontend/README.md)
+  are updated.
+
+  Needs your attention
+
+  1. The backend container is outdated. It has no /dashboard/kpi or /charts/*,
+     so the dashboard shows errors until you run docker compose up -d --build
+     backend. Your openapi.json is the same old version, but its list endpoints
+     still match the code.
+  2. The frontend container crashes. docker-compose.yml mounts .:/app, which
+     hides the app behind the repo root ("Command dev not found"). It should be
+     ./frontend:/app. I left it because it's your edit.
+  3. Dashboard charts will show invented figures. The new chart endpoints return
+     mock data marked with X-Data-Source: mock, but the dashboard doesn't label
+     it yet. The KPIs beside them come from your database, so the two won't
+     agree.
+
+  Should I add a "Sample data" label to charts whose response has that header? I
+  recommend it, because CLAUDE.md forbids showing sample figures as real
+  results.
+
+> Read @prompts/handoff.md   Compare the documented backend changes against our
+  current frontend API client, types, and UI components, then implement the
+  required updates
+  ⎿  Read prompts\handoff.md (227 lines)
+
+● Some of the handoff is already applied on the frontend side. I'll compare
+  three things: the handoff, the backend code, and the current frontend.
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+● Gaps remain despite much being adapted; I'm checking the importer's new error
+  codes and the live API's structure (aggregates only) before relabelling import
+  errors. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+● The live backend now serves the new API with real data, and I've found several
+  frontend gaps, including charts ignoring missing FX rates, overdue badges
+  firing on overpaid balances, discarded 422 details, and 42 resolved import
+  duplicates shown as red errors. I'm fixing these next. · summary
+
+  Made 1 scratchpad edit +286 (ctrl+o to expand)
+
+● Bash(cp -r frontend/src "C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c
+      7/fbc0c44b-ac57-4555-8ccd-ffcdcd16c165/scratchpad/src.bak"; grep -n
+      "RE-2026-00478" fro…)
+  ⎿  95:      document_references: ['RE-2026-00478'],
+     166:    ['Transactions', 'Transactions', '/bank-transactions', ['5.50'
+     , 'Debit', 'RE-2026-00478', 'Manual review']],
+     … +12 lines (ctrl+o to expand)
+  ⎿  Updated docs\design\frontend-ux-design.md +11 -6
+      16 
+      17  Font: DejaVu Sans, then Verdana and the system sans-serif. Spac
+          ing steps are 8 px.
+      18 
+      19 -Chart colours are assigned in a fixed order: customer `#009494`
+         -, supplier `#c2611f`.                                          
+      19 +Chart colours are assigned in a fixed order: customer or receiv
+         +ables                                                          
+      20 +`#009494`, supplier or payables `#c2611f`.                     
+      21  Import results use the same order plus `#3b62b5` and `#a8487a`
+          (inserted, updated,
+      22  skipped, rejected), always with a legend. They replace the raw
+          theme swatches, which are
+      23  too dark or too pale for charts. The set passes the colour-blin
+          dness and contrast checks.
+     ...
+      33  ## Dashboard
+      34 
+      35  - Filter bar: From, To, Reset; last imported and last record on
+           the right.
+      35 -- Six KPIs: total invoiced, outstanding receivables, outstandin
+         -g payables, overdue                                            
+      36 -  receivables, overdue payables, unmatched transactions. No tre
+         -nd badges, because the                                         
+      36 +- Seven KPIs: total invoiced, total receivables, outstanding re
+         +ceivables, outstanding payables, overdue                       
+      37 +  receivables, overdue payables, unmatched transactions (not av
+         +ailable yet). No trend badges, because the                     
+      38    API returns no comparison period.
+      39  - Eight charts. Status splits are bars, not donuts, so close va
+          lues stay comparable.
+      40  - Dashboard Details: data quality, latest records, one reserved
+           slot.
+      41 +- Receivables and payables, not customers and suppliers: credit
+         + notes are payables. The                                       
+      42 +  outstanding chart leaves out overpayments, which the KPIs ded
+         +uct, so they can differ.                                       
+      43 
+      44  ## Data and History
+      45 
+     ...
+      49  is part of the URL. Amounts and rates are shown exactly as rece
+          ived, in their currency.
+      50 
+      51  - Data: Partners, Invoices, Transactions, Forex Rate, Chart of
+          Accounts.
+      52 +- Import errors are marked Error, Warning, or Resolved (duplica
+         +te or corrected rows of                                        
+      53 +  one invoice, settled by a rule).                             
+      54  - History: Import History, Import Errors. "Show" in a run lists
+           the errors of that run.
+      55 
+      56  ## States
+     ...
+      81  | Startup check | `/users/me` | exists |
+      82  | KPIs, metadata, details | `/dashboard/kpi` | exists |
+      83  | Data, History | `/partners`, `/invoices`, `/bank-transactions
+          `, `/fx-rates`, `/chart-of-accounts`, `/import-history`, `/impo
+          rt-errors` | exists |
+      79 -| Charts | `/charts/` with `invoice-trend`, `outstanding-balanc
+         -es`, `overdue-ageing`, `invoice-payment-status`, `top-customers
+         -`, `top-suppliers`, `bank-reconciliation`, `import-results` | e
+         -xists |                                                        
+      84 +| Charts | `/dashboard/charts/` with `invoice-trend`, `outstand
+         +ing-balances`, `overdue-ageing`, `invoice-payment-status`, `top
+         +-customers`, `top-suppliers`, `bank-reconciliation`, `import-re
+         +sults` | exists |                                              
+      85 
+      81 -The chart contract is `prompts/generate-mockapi.md`. Only bank 
+         -reconciliation reports                                         
+      82 -missing FX rates there. Amounts stay as received in KPIs and ta
+         -bles; only bars and their                                      
+     … +3 lines (ctrl+o to expand)
+  ⎿  Updated frontend\README.md +1 -2
+      12  Copy `.env.example` to `.env` to change it. A deployed build ne
+          eds a web server that
+      13  forwards `/api` and serves `index.html` for unknown paths.
+      14 
+      15 -The charts call `/api/v1/dashboard/charts/*`, see `backend/READ
+         -ME.md`. The Data and                                           
+      16 -History pages follow `backend/openapi.json`.                   
+      15 +The charts call `/api/v1/dashboard/charts/*`, see `backend/READ
+         +ME.md`. The Data and History pages follow `prompts/handoff.md` 
+         +and the live schema at `/docs`.                                
+      16 
+      17  If test workers crash for lack of memory, run `pnpm test --maxW
+          orkers=1`.
+  ⎿  Updated frontend\src\components\charts\HorizontalBars.tsx +7 -7
+      25  }
+      26 
+      27  export function HorizontalBars({ rows, valueName, formatValue }
+          : Props) {
+      28 +  // Without a value there is no bar, but its text is still sho
+         +wn.                                                            
+      29 +  const bars = rows.map((row) => ({ ...row, length: row.value ?
+         +? 0 }))                                                        
+      30    const names = new Map(rows.map(({ id, name }) => [id, name]))
+      31    return (
+      32      <ResponsiveContainer width="100%" height={rows.length * ROW
+          _HEIGHT + 8}>
+      31 -      <BarChart data={rows} layout="vertical" margin={{ top: 4,
+         - right: 96, bottom: 4, left: 0 }}>                             
+      33 +      <BarChart data={bars} layout="vertical" margin={{ top: 4,
+         + right: 96, bottom: 4, left: 0 }}>                             
+      34          <XAxis type="number" hide domain={[(min: number) => Mat
+          h.min(min, 0), 'dataMax']} />
+      35          {/* By id, because two partners can have the same name.
+           */}
+      36          <YAxis
+     ...
+      49              <ChartTooltip
+      50                active={active}
+      51                label={names.get(String(label)) ?? String(label)}
+      50 -              payload={payload?.map(({ value }) => ({          
+      51 -                name: valueName,                               
+      52 -                value,                                         
+      53 -                color: rows.find(({ id }) => id === label)?.fil
+         -l,                                                             
+      54 -              }))}                                             
+      52 +              payload={rows                                    
+      53 +                .filter(({ id }) => payload?.length && id === l
+         +abel)                                                          
+      54 +                .map(({ value, fill }) => ({ name: valueName, v
+         +alue, color: fill }))}                                         
+      55                format={formatValue}
+      56              />
+      57            )}
+      58          />
+      59 -        <Bar dataKey="value" barSize={18} radius={[0, 4, 4, 0]}
+         - isAnimationActive={false}>                                    
+      59 +        <Bar dataKey="length" barSize={18} radius={[0, 4, 4, 0]
+         +} isAnimationActive={false}>                                   
+      60            <LabelList
+      61              dataKey="text"
+      62              position="right"
+  ⎿  Updated frontend\src\components\charts\palette.ts +2 -1
+      1 -/** Validated for colour blindness and contrast in this order; s
+        -ee the UX design. */                                            
+      1 +/** `customer` also stands for receivables and `supplier` for pa
+        +yables.                                                         
+      2 + * Validated for colour blindness and contrast in this order; se
+        +e the UX design. */                                             
+      3  export const CHART_COLORS = {
+      4    customer: '#009494',
+      5    supplier: '#c2611f',
+  ⎿  Updated frontend\src\components\dashboard\ChartGrid.tsx +33 -11
+      1  import { useRangeApi } from '../../hooks/useRangeApi'
+      2  import * as api from '../../services/api'
+      3 -import type { DateRange } from '../../types/api'                
+      3 +import type { DateRange, MissingFxRates } from '../../types/api'
+      4  import {
+      5    formatCompactMoney,
+      6    formatCount,
+     ...
+      31    color: CHART_COLORS[key],
+      32  }))
+      33 
+      34 +/** An amount can be a partial total, or null if none of its re
+         +cords has a rate. */                                           
+      35 +function missingText(count: number, records: string) {         
+      36 +  return count > 0                                             
+      37 +    ? `Partial total: ${formatCount(count)} ${records} without 
+         +an exchange rate left out.`                                    
+      38 +    : undefined                                                
+      39 +}                                                              
+      40 +                                                               
+      41 +const missingRates = (items: MissingFxRates[], records: string)
+         + =>                                                            
+      42 +  missingText(                                                 
+      43 +    items.reduce((sum, item) => sum + item.missing_fx_rate_coun
+         +t, 0),                                                         
+      44 +    records,                                                   
+      45 +  )                                                            
+      46 +                                                               
+      47  const HALF = 'lg:col-span-3'
+      48 
+      49  function InvoiceTrend({ range }: Props) {
+     ...
+      54        className="lg:col-span-4"
+      55        state={useRangeApi(api.getInvoiceTrend, range)}
+      56        isEmpty={({ items }) => items.every((item) => item.invoic
+          e_count === 0)}
+      57 +      note={({ items }) => missingRates(items, 'invoices')}    
+      58        table={({ items }) => ({
+      59          head: ['Month', 'Receivables', 'Payables', 'Net invoice
+          d', 'Invoices'],
+      60          rows: items.map((item) => [
+     ...
+      86    return (
+      87      <ChartCard
+      88        title="Outstanding balances"
+      75 -      subtitle={(data) => `As of ${formatDate(data.reporting_da
+         -te)}`}                                                         
+      89 +      subtitle={(data) =>                                      
+      90 +        `As of ${formatDate(data.reporting_date)}, without over
+         +payments`                                                      
+      91 +      }                                                        
+     … +79 lines (ctrl+o to expand)
+  ⎿  … +10 files changed
+     frontend\src\components\dashboard\DashboardDetails.tsx
+     frontend\src\components\dashboard\FilterBar.tsx
+     frontend\src\components\dashboard\KpiGrid.tsx
+     +7 more
+
+● 71 of 72 pass. The failure is the one real rendering question, so I'll see
+  what the chart actually draws for a missing amount.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● A real find: Recharts drops zero-length bars together with their labels, so
+  statuses with a count of 0 (such as "Suggested") had no label either. Giving
+  the bar its own shape keeps the labels.
+
+  No result recorded for 1 call (ctrl+o to expand)
+  ⎿  $ cat > "C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57-4555-8ccd-ffcdcd16c165/scratchpad/f3.mjs" <<'EOF'
+     import fs from 'fs'…
+  ⎿  Interrupted · What should Claude do instead?
+
+> Verify the completion of kpi dashboard changes as per @prompts/handoff.md
+  ⎿  Read prompts\handoff.md (227 lines)
+
+● The last run was cut off, so I can't assume it took effect. I'll check the
+  files on disk first, then the tests and the live API.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● All edits landed and build and lint pass, but the dashboard test worker
+  crashed, and that file also holds the unfinished custom bar shape edit. I'm
+  isolating the crash and measuring memory next. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● All 35 tests pass on three runs, so the earlier crash was memory pressure;
+  next I'll recompute each KPI from the live endpoints across several date
+  ranges and compare them with the page. · summary
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Same shell length limit as before; nothing ran. I'll save the scripts as files
+  instead.
+
+  Made 2 scratchpad edits +76, ran 1 shell command (ctrl+o to expand)
+
+● All KPI values match, in the API and on screen. Last: the remaining test
+  files, and cleanup.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The KPI dashboard changes in handoff.md are complete. My previous run was cut
+  off mid-check, so I verified everything again from the files on disk. All
+  edits had landed, and I changed no code this time.
+
+  Against the handoff
+
+  ┌──────────────────────────────────────┬────────┬─────────────────────────┐
+  │             Requirement              │ Status │    How I checked it     │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ Calls /dashboard/kpi, no removed     │ ✅     │ Code search, live API   │
+  │ paths or fields left                 │        │                         │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ Amounts are right                    │ ✅     │ Recalculated, see below │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ total_receivables has a card         │ ✅     │ Seen in Chrome          │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ unmatched_transactions shown as not  │ ✅     │ Seen in Chrome          │
+  │ available, not 0                     │        │                         │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ null amount shown as "Not            │ ✅     │ Test only: your data    │
+  │ available", never 0                  │        │ has no missing rates    │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ "Past due" only above zero, since    │        │ Test only: no KPI is    │
+  │ overpayments can make balances       │ ✅     │ negative today          │
+  │ negative                             │        │                         │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ latest_record_at shown as a date,    │        │ Chrome; import time     │
+  │ last_imported_at as a timestamp      │ ✅     │ only checked for        │
+  │                                      │        │ presence                │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ import_errors labelled as covering   │ ✅     │ Seen in Chrome          │
+  │ all imports                          │        │                         │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │                                      │        │ Test only: the page     │
+  │ 422 handled as text or list          │ ✅     │ blocks invalid ranges   │
+  │                                      │        │ itself                  │
+  ├──────────────────────────────────────┼────────┼─────────────────────────┤
+  │ Charts labelled                      │        │                         │
+  │ Receivables/Payables, with           │ ✅     │ Code and tests          │
+  │ missing-rate notes                   │        │                         │
+  └──────────────────────────────────────┴────────┴─────────────────────────┘
+
+  Evidence
+
+  - KPI values: I recalculated all 11 from your live invoices, payments and
+    rates, using the handoff's rules in separate code. Over 7 date ranges, all
+    77 values match to the cent.
+  - KPIs against charts: the monthly trend adds up exactly to the KPIs.
+    Receivables differ from the outstanding chart only by overpayments, as the
+    handoff says, with 0 cents unexplained. Payables match.
+  - On screen: all 7 cards match the API for three date ranges, at 1360 px
+    (default range) and 320 px. A reversed range shows its message. I checked
+    both a fresh build and your container on port 5173, with no console errors.
+  - Tests: all 73 frontend tests pass, and build and lint are clean. I ran the
+    files one at a time: a full run crashed on low memory, then the affected
+    file passed on four reruns.
+
+  Not run: the backend's own tests. uv isn't on this PC's PATH, and the
+  integration tests empty their database, so they need a separate _test one.
+
+  Still open
+
+  1. Seven cards instead of six. Your original prompt asked for six. I added the
+     seventh because the handoff noted total_receivables had no card.
+  2. "Import errors" may look alarming. At my last check, all 42 listed entries
+     were duplicates or corrected rows the importer had already settled. The
+     History page marks them "Resolved", but the KPI counts them as errors, as
+     the handoff defines it.
+  3. Outstanding amounts are too high by whatever the 120 unmatched payments
+     settle. The handoff says so, but the dashboard doesn't tell the reader.
+  4. handoff.md is out of date where it says total_receivables has no card yet
+     (line 224).
+  5. Your Git index is behind. The frontend files are staged in their older
+     version, and handoff.md is untracked. Run git add again before committing,
+     or the commit will miss these changes.
+
+  Do you want six cards or seven? If six, I'd drop "Unmatched transactions",
+  since it can't show a value until the backend calculates it.
+
+> handoff.md moved to /prompts folder
+
+● I'll check where it is now and whether any references need updating.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The move is fine and nothing needs changing. The only copy on disk is
+  prompts/handoff.md, and both files that refer to it, frontend-ux-design.md
+  (docs/design/frontend-ux-design.md) and frontend/README.md, already use that
+  path.
+
+  Git hasn't picked up the move yet. The old handoff.md in the repo root is
+  still staged, and the new one is untracked. If you commit now, the old copy
+  goes in at the root and the moved file is left out. To fix that, run:
+
+  git add handoff.md prompts/handoff.md
+
+  I haven't staged anything myself.
+
+  This also corrects my last message: I said only that handoff.md was untracked
+  and missed that the old root copy was still staged.
+
+  Line 224 still says "total_receivables has no card yet", which is out of date
+  because the dashboard now has that card. I can fix that line once you've
+  decided between six and seven cards.
+
+> keep 7 cards
+
+● Seven cards it is. The code already has them, so only the outdated handoff
+  line needs changing.
+
+● Bash(cd /c/Users/HP/OneDrive/Documents/GitRepo/agent-f-casestudy; sed -i 's/
+      `metrics`\. `total_receivables` has no card yet\./  `metrics`. The
+      dashboard has seven…)
+  ⎿  - **Deploy** in this order: run `backend/database/init.sql` (adds the
+     new columns, safe to
+       repeat), then rebuild the backend, then restart the frontend.
+     … +5 lines (ctrl+o to expand)
+  ⎿  Updated prompts\handoff.md +1 -1
+      223  - **Deploy** in this order: run `backend/database/init.sql` (a
+           dds the new columns, safe to
+      224    repeat), then rebuild the backend, then restart the frontend
+           .
+      225  - **Frontend:** types, API layer, KPI cards, details and test
+           data are adapted to the new
+      226 -  `metrics`. `total_receivables` has no card yet.             
+      226 +  `metrics`. The dashboard has seven KPI cards, including `tot
+          +al_receivables`.                                              
+      227  - **TODO:** `unmatched_transactions`; authentication; `users.n
+           ame` (always `Admin`).
+      228  - **Payments without a reference:** 120 imported payments are
+           not matched, see
+      229    `docs/TODO.md`. Outstanding amounts are too high by whatever
+            they settle.
+
+● The dashboard stays at seven KPI cards. The code, tests and UX spec
+  (docs/design/frontend-ux-design.md) already had seven, so no code changed and
+  I didn't rerun the tests.
+
+  I updated the outdated note in prompts/handoff.md. It now says the dashboard
+  has seven KPI cards, including total_receivables. No "six cards" wording is
+  left in the docs or frontend. I left 7-design-frontend.md
+  (prompts/7-design-frontend.md) as it is, because it records your original
+  request for six.
+
+  Before you commit, stage the moved handoff file and the newer frontend and
+  docs versions:
+
+  git add handoff.md prompts/handoff.md frontend docs/design
+
+  I haven't staged or committed anything.
+
+> <ide_opened_file>The user opened the file c:\Users\HP\OneDrive\Documents\GitR
+  epo\agent-f-casestudy\prompts\handoff-chartapichanges.md in the IDE. This may
+  or may not be related to the current task.</ide_opened_file>
+
+> @prompts/handoff-chartapichanges.md  Implement the changes  in frontend
+  ⎿  Read prompts\handoff-chartapichanges.md (307 lines)
+
+● I'll check the current frontend files and whether the live backend already
+  serves the new contract. For the charts I'll also revalidate the palette with
+  the dataviz tool.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● The running backend container is the old build, so I'll check the contract
+  against the backend source next. Blue #3b62b5 passes every palette check for
+  credit notes, while the magenta fails colour-blindness against teal. · summary
+
+  Made 1 scratchpad edit +497, ran 1 shell command (ctrl+o to expand)
+
+● The backend source matches the handoff exactly, so I'm applying the changes
+  and running everything.
+
+● Bash(S=C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57-45
+      55-8ccd-ffcdcd16c165/scratchpad
+      node $S/charts.mjs && cd frontend && pnpm build 2>&1 |…)  ⎿  written 10
+     ✓ built in 4.39s
+     $ eslint .
+     … +4 lines (ctrl+o to expand)
+  ⎿  Updated docs\design\frontend-ux-design.md +12 -11
+      16 
+      17  Font: DejaVu Sans, then Verdana and the system sans-serif. Spac
+          ing steps are 8 px.
+      18 
+      19 -Chart colours are assigned in a fixed order: customer or receiv
+         -ables                                                          
+      20 -`#009494`, supplier or payables `#c2611f`.                     
+      21 -Import results use the same order plus `#3b62b5` and `#a8487a` 
+         -(inserted, updated,                                            
+      22 -skipped, rejected), always with a legend. They replace the raw 
+         -theme swatches, which are                                      
+      23 -too dark or too pale for charts. The set passes the colour-blin
+         -dness and contrast checks.                                     
+      19 +Chart colours are assigned in a fixed order: customer invoices 
+         +`#009494`, supplier invoices                                   
+      20 +`#c2611f`, credit notes `#3b62b5`, always with a legend. They r
+         +eplace the raw theme                                           
+      21 +swatches, which are too dark or too pale for charts. Every pair
+         + passes the                                                    
+      22 +colour-blindness and contrast checks.                          
+      23 
+      24  ## Flow
+      25 
+     ...
+      35  - Seven KPIs: total invoiced, total receivables, outstanding re
+          ceivables, outstanding payables, overdue
+      36    receivables, overdue payables, unmatched transactions (not av
+          ailable yet). No trend badges, because the
+      37    API returns no comparison period.
+      39 -- Eight charts. Status splits are bars, not donuts, so close va
+         -lues stay comparable.                                          
+      38 +- Four charts: invoice trend (credit notes below the axis), top
+         + customers, top suppliers,                                     
+      39 +  bank reconciliation. Status splits are bars, not donuts, so c
+         +lose values stay comparable.                                   
+      40 +- Two tables: overdue ageing (one row per unpaid document) and 
+         +invoice payment status (one                                    
+      41 +  row per status and partner). Bars would have to add up money.
+         + Both scroll in their card.                                    
+      42  - Dashboard Details: data quality, latest records, one reserved
+           slot.
+      41 -- Receivables and payables, not customers and suppliers: credit
+         - notes are payables. The                                       
+      42 -  outstanding chart leaves out overpayments, which the KPIs ded
+         -uct, so they can differ.                                       
+      43 +- Outstanding totals are KPIs only. Import runs and errors are 
+         +on the History page.                                           
+      44 
+      45  ## Data and History
+      46 
+     ...
+      82  | Startup check | `/users/me` | exists |
+      83  | KPIs, metadata, details | `/dashboard/kpi` | exists |
+      84  | Data, History | `/partners`, `/invoices`, `/bank-transactions
+          `, `/fx-rates`, `/chart-of-accounts`, `/import-history`, `/impo
+          rt-errors` | exists |
+      84 -| Charts | `/dashboard/charts/` with `invoice-trend`, `outstand
+         -ing-balances`, `overdue-ageing`, `invoice-payment-status`, `top
+         --customers`, `top-suppliers`, `bank-reconciliation`, `import-re
+         -sults` | exists |                                              
+      85 +| Charts | `/dashboard/charts/` with `invoice-trend`, `overdue-
+         +ageing`, `invoice-payment-status`, `top-customers`, `top-suppli
+         +ers`, `bank-reconciliation` | exists |                         
+      86 
+      86 -The contract is `prompts/handoff.md`. Every chart but import re
+         -sults reports missing FX                                       
+      87 -rates; a KPI that needs a missing rate is null. Amounts stay as
+         - received in KPIs and tables; only bars and their              
+      87 +The contract is `prompts/handoff.md`, for charts `prompts/hando
+         +ff-chartapichanges.md`. Every                                  
+      88 +chart but overdue ageing counts missing FX rates, there the amo
+         +unt is null; a KPI that needs a missing rate is null. Amounts s
+         +tay as received in KPIs and tables; only bars and their        
+     … +1 line (ctrl+o to expand)
+  ⎿  Updated frontend\src\components\charts\ChartCard.tsx +25 -10
+       6  export interface ChartTable {
+       7    head: string[]
+       8    rows: string[][]
+       9 +  /** Unique per row; the position if missing. */              
+      10 +  keys?: string[]                                              
+      11 +  /** Number of leading text columns, aligned left. */         
+      12 +  textColumns?: number                                         
+      13  }
+      14 
+      15  interface Props<T> {
+     ...
+      21    table: (data: T) => ChartTable
+      22    note?: (data: T) => string | undefined
+      23    className?: string
+      20 -  children: (data: T) => ReactNode                             
+      24 +  /** The chart. Without it, the card always shows the table, w
+         +ithout a switch. */                                            
+      25 +  children?: (data: T) => ReactNode                            
+      26  }
+      27 
+      23 -function DataTable({ head, rows }: ChartTable) {               
+      28 +function DataTable({ head, rows, keys, textColumns = 1 }: Chart
+         +Table) {                                                       
+      29 +  const isText = (column: number) => column < textColumns      
+      30    return (
+      25 -    <div className="overflow-x-auto" tabIndex={0} role="group" 
+         -aria-label="Table, scrollable">                                
+      31 +    <div                                                       
+      32 +      className="max-h-96 overflow-auto"                       
+      33 +      tabIndex={0}                                             
+      34 +      role="group"                                             
+      35 +      aria-label="Table, scrollable"                           
+      36 +    >                                                          
+      37        <table className="w-full text-xs">
+      27 -        <thead>                                                
+      28 -          <tr className="border-b border-line">                
+      38 +        <thead className="sticky top-0 bg-white shadow-[0_1px_0
+         +_var(--color-line)]">                                          
+      39 +          <tr>                                                 
+      40              {head.map((name, index) => (
+      30 -              <th key={name} scope="col" className={`p-2 ${inde
+         -x ? 'text-right' : 'text-left'}`}>                             
+      41 +              <th                                              
+      42 +                key={name}                                     
+      43 +                scope="col"                                    
+      44 +                className={`p-2 ${isText(index) ? 'text-left' :
+         + 'text-right'}`}                                               
+     … +33 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\components\charts\HorizontalBars.tsx +26 -7
+       1 -import { Bar, BarChart, LabelList, Rectangle, ResponsiveContain
+         -er, Tooltip, XAxis, YAxis } from 'recharts'                    
+       1 +import {                                                       
+       2 +  Bar,                                                         
+       3 +  BarChart,                                                    
+       4 +  LabelList,                                                   
+       5 +  Rectangle,                                                   
+       6 +  ReferenceLine,                                               
+       7 +  ResponsiveContainer,                                         
+       8 +  Tooltip,                                                     
+       9 +  XAxis,                                                       
+      10 +  YAxis,                                                       
+      11 +} from 'recharts'                                              
+      12  import { CHART_INK } from './palette'
+      13  import { ChartTooltip } from './ChartTooltip'
+      14 
+     ...
+      41    return (
+      42      <ResponsiveContainer width="100%" height={rows.length * ROW
+          _HEIGHT + 8}>
+      43        <BarChart data={bars} layout="vertical" margin={{ top: 4,
+           right: 96, bottom: 4, left: 0 }}>
+      34 -        <XAxis type="number" hide domain={[(min: number) => Mat
+         -h.min(min, 0), 'dataMax']} />                                  
+      44 +        <XAxis type="number" hide domain={[(min: number) => Mat
+         +h.min(min, 0), (max: number) => Math.max(max, 0)]} />          
+      45          {/* By id, because two partners can have the same name.
+           */}
+      46          <YAxis
+      47            type="category"
+     ...
+      49            width={132}
+      50            interval={0}
+      51            tickLine={false}
+      42 -          axisLine={{ stroke: CHART_INK.axis }}                
+      52 +          axisLine={false}                                     
+      53            tick={{ fontSize: 11, fill: CHART_INK.text }}
+      54            tickFormatter={(id: string) => shorten(names.get(id)
+          ?? id)}
+      55          />
+     ...
+      76          >
+      77            <LabelList
+      78              dataKey="text"
+      69 -            position="right"                                   
+      70 -            fontSize={11}                                      
+      71 -            fill="#36454f"                                     
+      72 -            className="whitespace-nowrap"                      
+      79 +            // Right of the zero line if the bar is negative, w
+         +here it cannot meet the name.                                  
+      80 +            content={({ x, y, width, height, value }) => (     
+     … +16 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\components\charts\StackedColumns.tsx +26 -4
+      1 -import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tool
+        -tip, XAxis, YAxis } from 'recharts'                             
+      1 +import { Bar, BarChart, CartesianGrid, ReferenceLine, Responsive
+        +Container, Tooltip, XAxis, YAxis } from 'recharts'              
+      2  import { CHART_INK } from './palette'
+      3  import { ChartTooltip } from './ChartTooltip'
+      4 
+     ...
+       6    key: string
+       7    name: string
+       8    color: string
+       9 +  /** Drawn below the axis. Rows and tooltip keep the amount as
+         + received. */                                                  
+      10 +  below?: boolean                                              
+      11  }
+      12 
+      13  interface Props {
+     ...
+      18  }
+      19 
+      20  export function StackedColumns({ rows, series, formatAxis, form
+          atValue }: Props) {
+      21 +  const below = new Set(series.filter((item) => item.below).map
+         +(({ key }) => key))                                            
+      22 +  // 0 - value, because -value would turn 0 into -0.           
+      23 +  const negate = (value: unknown) => (typeof value === 'number'
+         + ? 0 - value : value)                                          
+      24 +  const bars = rows.map((row) =>                               
+      25 +    Object.fromEntries(                                        
+      26 +      Object.entries(row).map(([key, value]) => [key, below.has
+         +(key) ? negate(value) : value]),                               
+      27 +    ),                                                         
+      28 +  )                                                            
+      29    const tick = { fontSize: 11, fill: CHART_INK.text }
+      30    return (
+      31      <>
+     ...
+      38          ))}
+      39        </ul>
+      40        <ResponsiveContainer width="100%" height={230}>
+      31 -        {/* Credit notes can make a value negative, so stack by
+         - sign. */}                                                     
+      32 -        <BarChart data={rows} stackOffset="sign" margin={{ top:
+         - 4, right: 4, bottom: 0, left: 0 }}>                           
+      41 +        {/* Negative values are stacked below the axis. */}    
+      42 +        <BarChart data={bars} stackOffset="sign" margin={{ top:
+         + 4, right: 4, bottom: 0, left: 0 }}>                           
+      43            <CartesianGrid vertical={false} stroke={CHART_INK.gri
+          d} />
+      44            <XAxis
+      45              dataKey="label"
+     ...
+      50            <YAxis width={64} tick={tick} tickLine={false} axisLi
+          ne={false} tickFormatter={formatAxis} />
+      51            <Tooltip
+      52              cursor={{ fill: CHART_INK.grid, opacity: 0.5 }}
+     … +23 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\components\charts\palette.ts +2 -6
+       1 -/** `customer` also stands for receivables and `supplier` for p
+         -ayables.                                                       
+       2 - * Validated for colour blindness and contrast in this order; s
+         -ee the UX design. */                                           
+       1 +/** Validated for colour blindness and contrast, every pair; se
+         +e the UX design. */                                            
+       2  export const CHART_COLORS = {
+       3    customer: '#009494',
+       4    supplier: '#c2611f',
+       6 -  inserted: '#009494',                                         
+       7 -  updated: '#c2611f',                                          
+       8 -  skipped: '#3b62b5',                                          
+       9 -  rejected: '#a8487a',                                         
+       5 +  creditNotes: '#3b62b5',                                      
+       6  } as const
+       7 
+       8  export const CHART_INK = { text: '#566472', grid: '#e6e9ec', ax
+          is: '#d3d3d3' } as const
+  ⎿  … +5 files changed
+     frontend\src\components\dashboard\ChartGrid.tsx
+     frontend\src\pages\DashboardPage.test.tsx
+     frontend\src\services\api.ts
+     +2 more
+
+● All 77 tests pass on the first run, so I'm breaking key behaviours on purpose
+  to confirm the new tests can fail, then testing the new backend against real
+  data in a temporary read-only container on port 8001. · summary
+
+  Made 1 scratchpad edit +15, ran 2 shell commands (ctrl+o to expand)
+
+● Six mutations are caught cleanly, and the two that ran out of memory are being
+  rerun narrowly. The live counts match the handoff, so I'm comparing the
+  rendered page with the API next. · summary
+
+  Made 1 scratchpad edit +46, read 2 files, ran 1 shell command · 3 failed (ctrl+o to expand)
+
+● A variable clash in my check script; nothing was checked yet. I'll fix it and
+  rerun.
+
+  Read 2 files, ran 1 shell command (ctrl+o to expand)
+
+● Every cell on the live page matches the API across all 652 rows, with credit
+  notes and negative bars drawing correctly. Two visual flaws remain, invoice
+  numbers breaking mid-number and partner names losing their first letter on the
+  axis, so I'll fix those before rerunning the tests. · summary
+
+● Bash(S=C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57-45
+      55-8ccd-ffcdcd16c165/scratchpad
+      cat > $S/f8.mjs <<'EOF'…)
+  ⎿  ✓ built in 2.79s
+     $ eslint .
+           Tests  39 passed (39)
+     … +17 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\components\charts\ChartCard.tsx +2 -1
+      26  }
+      27 
+      28  function DataTable({ head, rows, keys, textColumns = 1 }: Chart
+          Table) {
+      29 +  // Only the last text column, usually a name, may wrap.      
+      30    const isText = (column: number) => column < textColumns
+      31    return (
+      32      <div
+     ...
+      55                {row.map((value, index) => (
+      56                  <td
+      57                    key={index}
+      57 -                  className={`p-2 ${isText(index) ? '' : 'text-
+         -right whitespace-nowrap tabular-nums'}`}                       
+      58 +                  className={`p-2 ${isText(index) ? '' : 'text-
+         +right tabular-nums'} ${index === textColumns - 1 ? 'min-w-28' :
+         + 'whitespace-nowrap'}`}                                        
+      59                  >
+      60                    {value}
+      61                  </td>
+  ⎿  Updated frontend\src\components\charts\HorizontalBars.tsx +1 -1
+      40    const names = new Map(rows.map(({ id, name }) => [id, name]))
+      41    return (
+      42      <ResponsiveContainer width="100%" height={rows.length * ROW
+          _HEIGHT + 8}>
+      43 -      <BarChart data={bars} layout="vertical" margin={{ top: 4,
+         - right: 96, bottom: 4, left: 0 }}>                             
+      43 +      <BarChart data={bars} layout="vertical" margin={{ top: 4,
+         + right: 96, bottom: 4, left: 8 }}>                             
+      44          <XAxis type="number" hide domain={[(min: number) => Mat
+          h.min(min, 0), (max: number) => Math.max(max, 0)]} />
+      45          {/* By id, because two partners can have the same name.
+           */}
+      46          <YAxis
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● The last check caught a regression I introduced: the bar count fell from 41 to
+  17 at 320 px, because my extra 8 px margin left no room for the plot. I'm
+  fixing that and adding a narrow-screen test. · summary
+
+● Bash(cd /c/Users/HP/OneDrive/Documents/GitRepo/agent-f-casestudy
+      S=C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57-455
+      5-8ccd-ffcdcd16c165/scratc…)
+  ⎿  test before fix:
+     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           Tests  1 failed | 42 skipped (43)
+     … +29 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\pages\DashboardPage.test.tsx +9
+      285      }
+      286    })
+      287 
+      288 +  it('still draws horizontal bars in a card of a 320 px wide s
+          +creen', async () => {                                         
+      289 +    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').m
+          +ockReturnValue(                                               
+      290 +      new DOMRect(0, 0, 230, 300),                            
+      291 +    )                                                         
+      292 +    mockBackend()                                             
+      293 +    await renderLoaded()                                      
+      294 +    await waitFor(() => expect(bars('Top customers')).toHaveLe
+          +ngth(2))                                                      
+      295 +  })                                                          
+      296 +                                                              
+      297    it('does not request the removed endpoints', async () => {
+      298      const { paths } = mockBackend()
+      299      await renderLoaded()
+
+  Read 1 file (ctrl+o to expand)
+
+● My sed matched nothing and the file has 43 tests instead of 40, so something
+  edited these files while I was away; I'm checking that before changing
+  anything else. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The 320 px fix was already on disk, as a separate layout with its own tests,
+  so I'm keeping it and removing my duplicate test before a final run. · summary
+
+● Bash(cd /c/Users/HP/OneDrive/Documents/GitRepo/agent-f-casestudy;
+      S=C:/Users/HP/AppData/Local/Temp/claude/e9e7a821171552c7/fbc0c44b-ac57-455
+      5-8ccd-ffcdcd16c165/scrat…)
+  ⎿      expect(rows(name)[0]).toContain(column)
+       })
+     … +58 lines (ctrl+o to expand)
+  ⎿  Updated frontend\src\pages\DashboardPage.test.tsx -9
+      285      }
+      286    })
+      287 
+      288 -  it('still draws horizontal bars in a card of a 320 px wide s
+          -creen', async () => {                                         
+      289 -    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').m
+          -ockReturnValue(                                               
+      290 -      new DOMRect(0, 0, 230, 300),                            
+      291 -    )                                                         
+      292 -    mockBackend()                                             
+      293 -    await renderLoaded()                                      
+      294 -    await waitFor(() => expect(bars('Top customers')).toHaveLe
+          -ngth(2))                                                      
+      295 -  })                                                          
+      296 -                                                              
+      288    it('does not request the removed endpoints', async () => {
+      289      const { paths } = mockBackend()
+      290      await renderLoaded()
+
+● The dashboard test file never started (out of memory again), so it isn't
+  verified yet. I'll rerun it, and check why overdue ageing went from 482 to 562
+  rows.
+
+  No result recorded for 1 call (ctrl+o to expand)
+  ⎿  $ cd /c/Users/HP/OneDrive/Documents/GitRepo/agent-f-casestudy/frontend; for i in 1 2; do NO_COLOR=1 DEBUG_PRINT_LIMIT=0 timeout 90 pnpm vitest run --maxWorkers=1 DashboardPage 2>&1 | grep -E "×|Tests |Error:"; done; diff -q src/components/charts/HorizontalBars.tsx C:/Users/HP/AppData/Local/Temp/cla…
+  ⎿  Interrupted · What should Claude do instead?
+
+> Verify the completion of above step
+
+● The last check was cut off, so I'm starting from what's on disk and live now.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Everything is in place and the backend serves the new API. Next I'll run the
+  real app on port 5173 against it, cell by cell, and check the KPIs. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The chart changes from handoff-chartapichanges.md are complete and work in
+  your running app. The last session was cut off, so I checked everything again
+  from scratch and changed no code this time.
+
+  Handoff checklist
+
+  ┌─────────────────────────────────────────────────────────────────┬────────┐
+  │                              Item                               │ Status │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Types and API client: new fields, three payment statuses,       │ ✅     │
+  │ removed types and calls gone                                    │        │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Invoice trend: three series, credit notes below the axis but    │ ✅     │
+  │ positive in table and tooltip, full width                       │        │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Overdue ageing: scrollable table, "–" for the side that doesn't │ ✅     │
+  │  apply, "Not available" for null                                │        │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Payment status: scrollable table per status and partner, signs  │ ✅     │
+  │ kept                                                            │        │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Top customers: new subtitle, "Sales" column, negative bars      │ ✅     │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Top suppliers: subtitle now says credit notes are left out      │ ✅     │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Bank reconciliation: new subtitle                               │ ✅     │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Outstanding balances and import results: removed                │ ✅     │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Credit note colour: blue #3b62b5, passes contrast and           │ ✅     │
+  │ colour-blindness checks against the other two                   │        │
+  ├─────────────────────────────────────────────────────────────────┼────────┤
+  │ Tests and UX spec updated, including every case the handoff     │ ✅     │
+  │ lists                                                           │        │
+  └─────────────────────────────────────────────────────────────────┴────────┘
+
+  Evidence
+
+  - Your app on port 5173: all 743 rows in the six sections match your backend's
+    responses exactly. There are no console errors, and no sideways scrolling
+    from 320 to 1360 px.
+  - KPIs: all 77 recalculated values still match (11 KPIs over 7 date ranges),
+    and the invoice trend adds up to them.
+  - Tests: all 80 pass, and build and lint are clean. I ran the test files one
+    at a time because the PC is low on memory.
+  - Test quality: when I deliberately broke nine behaviours one by one, the
+    tests caught each break.
+
+  Your data has no missing exchange rates, documents without a partner, or
+  negative top customers, so those cases are covered by tests and made-up data
+  only.
+
+  Worth knowing
+
+  - Overdue ageing now has 562 rows, not the 482 in the handoff.
+    invoices_delta_2026-10-31.csv was imported today at 17:22, which raised the
+    invoices from 1,690 to 1,770.
+  - A bug of mine is fixed. A margin I added made the horizontal bars vanish on
+    320 px screens. A narrow layout was already on disk when I came back from
+    the interruption; I kept it, and it has its own tests.
+  - Long list: the overdue table renders all its rows at once. That works now,
+    but if the data grows a lot, the endpoint should get pagination.
+
+  Before you commit
+
+  Ten frontend and docs files are staged in an older version, so a commit now
+  would miss these changes. Run:
+
+  git add frontend docs/design
+
+  I haven't staged or committed anything.
